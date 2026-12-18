@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BPM — Baía na Palma da Mão: portal cívico local com informações de serviços públicos, saúde, avisos e chamados comunitários de Baía da Traição — PB." />
+  <title>BPM — Baía na Palma da Mão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=12" />
+</head>
+<body data-theme="claro" data-accent="floresta" data-bg="costeiro" data-contrast="forte" data-smooth-scroll="true">
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação lateral">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">BT</div>
+          <div class="brand-text">
+            <strong>BPM</strong>
+            <span>Baía na Palma da Mão</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn sidebar-collapse-btn" id="btn-collapse" title="Recolher ou expandir barra lateral" aria-label="Recolher ou expandir barra lateral" aria-expanded="true">
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Menu principal"></nav>
+
+      <div class="sidebar-footer" id="sidebar-footer"></div>
+    </aside>
+
+    <div class="mobile-backdrop hidden" id="mobile-backdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btn-mobile-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+            <span aria-hidden="true">&#9776;</span>
+          </button>
+          <div class="topbar-title-group">
+            <div class="topbar-kicker">Baía da Traição · PB</div>
+            <h1 id="page-title">Início</h1>
+            <p class="topbar-sub" id="page-subtitle">Boletim e serviços de Baía da Traição</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn-outline" id="btn-open-personalizar">Personalizar</button>
+          <button type="button" class="btn-primary" id="btn-open-chamado">+ Novo Chamado</button>
+        </div>
+      </header>
+
+      <main class="content" id="view-container" tabindex="-1"></main>
+      <footer class="bpm-emergency-footer hidden" id="bpm-emergency-footer" aria-label="Telefones nacionais de emergência"></footer>
+    </div>
+
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Atalhos de navegação móvel"></nav>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="modal hidden" id="modal-chamado" role="dialog" aria-modal="true" aria-labelledby="modal-chamado-title">
+    <div class="modal-backdrop" data-close="modal-chamado"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-chamado-title">Abrir Chamado</h3>
+        <button type="button" class="icon-btn" data-close="modal-chamado" aria-label="Fechar janela de chamado">
+          <span aria-hidden="true">&#10005;</span>
+        </button>
+      </div>
+      <form id="form-chamado" novalidate>
+        <label class="field">
+          Tipo de ocorrência
+          <select name="categoria" required>
+            <option value="Iluminação Pública">Iluminação Pública</option>
+            <option value="Limpeza / Orla">Limpeza / Orla</option>
+            <option value="Via / Calçamento">Via / Calçamento</option>
+            <option value="Água / Rede">Água / Rede</option>
+            <option value="Saúde / Estrutura">Saúde / Estrutura</option>
+          </select>
+        </label>
+        <label class="field">
+          Local / Bairro / Aldeia
+          <input type="text" name="local" id="chamado-local" placeholder="Ex.: Centro, Orla, Aldeia São Francisco..." required />
+          <span class="field-error hidden" id="err-chamado-local"></span>
+        </label>
+        <label class="field">
+          Detalhes
+          <textarea name="descricao" id="chamado-descricao" rows="3" placeholder="Descreva brevemente o ocorrido..." required></textarea>
+          <span class="field-error hidden" id="err-chamado-descricao"></span>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" data-close="modal-chamado">Cancelar</button>
+          <button type="submit" class="btn-primary">Enviar Chamado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-personalizar" role="dialog" aria-modal="true" aria-labelledby="modal-personalizar-title">
+    <div class="modal-backdrop" data-close="modal-personalizar"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-personalizar-title">Personalizar Interface</h3>
+        <button type="button" class="icon-btn" data-close="modal-personalizar" aria-label="Fechar personalização">
+          <span aria-hidden="true">&#10005;</span>
+        </button>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Animação gráfica da maré</span>
+        <div class="pref-options">
+          <button type="button" class="pref-btn" data-pref-tide-anim="true" aria-pressed="true">Ativada (ao fundo)</button>
+          <button type="button" class="pref-btn" data-pref-tide-anim="false" aria-pressed="false">Desativada</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Rolagem suave e transições</span>
+        <div class="pref-options">
+          <button type="button" class="pref-btn" data-pref-smooth-scroll="true" aria-pressed="true">Ativada</button>
+          <button type="button" class="pref-btn" data-pref-smooth-scroll="false" aria-pressed="false">Desativada</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Tema de superfície</span>
+        <div class="pref-options" id="pref-theme">
+          <button type="button" class="pref-btn" data-pref-theme="claro" aria-pressed="true">Claro</button>
+          <button type="button" class="pref-btn" data-pref-theme="papel" aria-pressed="false">Papel</button>
+          <button type="button" class="pref-btn" data-pref-theme="noturno" aria-pressed="false">Noturno</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Estilo do fundo</span>
+        <div class="pref-options" id="pref-bg">
+          <button type="button" class="pref-btn" data-pref-bg="costeiro" aria-pressed="true">Costeiro</button>
+          <button type="button" class="pref-btn" data-pref-bg="grade" aria-pressed="false">Grade técnica</button>
+          <button type="button" class="pref-btn" data-pref-bg="liso" aria-pressed="false">Liso</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Paleta / Cor de destaque</span>
+        <div class="pref-swatches" id="pref-accent">
+          <button type="button" class="swatch-btn swatch-floresta" data-pref-accent="floresta" aria-pressed="true">Floresta</button>
+          <button type="button" class="swatch-btn swatch-oceano" data-pref-accent="oceano" aria-pressed="false">Oceano</button>
+          <button type="button" class="swatch-btn swatch-ambar" data-pref-accent="ambar" aria-pressed="false">Âmbar</button>
+          <button type="button" class="swatch-btn swatch-coral" data-pref-accent="coral" aria-pressed="false">Coral</button>
+          <button type="button" class="swatch-btn swatch-indigo" data-pref-accent="indigo" aria-pressed="false">Índigo</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <label class="pref-label" for="custom-accent-picker">Cor personalizada (seletor livre)</label>
+        <div class="custom-color-row">
+          <input type="color" id="custom-accent-picker" value="#1b6b47" />
+          <span id="custom-color-hex" class="custom-color-hex">#1b6b47</span>
+          <button type="button" class="pref-btn" id="btn-use-custom-color">Aplicar cor</button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <span class="pref-label">Intensidade de contorno e profundidade</span>
+        <div class="pref-options" id="pref-density">
+          <button type="button" class="pref-btn" data-pref-contrast="forte" aria-pressed="true">Contorno forte</button>
+          <button type="button" class="pref-btn" data-pref-contrast="suave" aria-pressed="false">Suave</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="btn-reset-prefs">Restaurar padrão</button>
+        <button type="button" class="btn-primary" data-close="modal-personalizar">Concluir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modal-confirm" role="alertdialog" aria-modal="true" aria-labelledby="modal-confirm-title" aria-describedby="modal-confirm-message">
+    <div class="modal-backdrop" data-close="modal-confirm"></div>
+    <div class="modal-card modal-confirm-card">
+      <div class="modal-head">
+        <h3 id="modal-confirm-title">Confirmar ação</h3>
+        <button type="button" class="icon-btn" data-close="modal-confirm" aria-label="Cancelar e fechar">
+          <span aria-hidden="true">&#10005;</span>
+        </button>
+      </div>
+      <p id="modal-confirm-message" class="confirm-text"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" data-close="modal-confirm">Cancelar</button>
+        <button type="button" class="btn-danger" id="btn-confirm-action">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/seed-demo.js?v=12"></script>
+  <script src="assets/js/data-service.js?v=12"></script>
+  <script src="assets/js/tide-canvas.js?v=12"></script>
+  <script src="assets/js/app.js?v=12"></script>
+</body>
+</html>

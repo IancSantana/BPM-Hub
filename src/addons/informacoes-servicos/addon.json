@@ -1,0 +1,13 @@
+{
+  "id": "informacoes-servicos",
+  "name": "Informações e Serviços",
+  "version": "1.0.0",
+  "enabledByDefault": true,
+  "description": "Central de postos de saúde com status atualizado, ações comunitárias, eventos da prefeitura, serviços públicos e contatos diretos.",
+  "tabs": [
+    "saude",
+    "acoes",
+    "eventos",
+    "servicos"
+  ]
+}

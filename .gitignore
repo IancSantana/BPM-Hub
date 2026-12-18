@@ -1,0 +1,17 @@
+﻿# Logs e temporarios
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Ambiente e dependencias
+node_modules/
+.env
+.env.*
+
+# Build e cache local
+dist/
+build/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

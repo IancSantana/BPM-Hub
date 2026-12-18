@@ -1,0 +1,15 @@
+{
+  "project": "BPM — Baía na Palma da Mão",
+  "version": "6.0.0",
+  "schemaVersion": 6,
+  "addons": [
+    {
+      "id": "informacoes-servicos",
+      "name": "Informações e Serviços",
+      "version": "1.0.0",
+      "enabledByDefault": true,
+      "entry": "addons/informacoes-servicos/addon.json",
+      "description": "Central de postos de saúde com status atualizado, ações comunitárias, eventos da prefeitura, serviços públicos e contatos diretos."
+    }
+  ]
+}
