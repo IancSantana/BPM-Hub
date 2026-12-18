@@ -1,8 +1,10 @@
-# BPM — Baía na Palma da Mão (v10)
+> **Arquivo histórico (v10 / v11):** esta documentação registra a evolução anterior dos Ciclos 1–3 (`schemaVersion: 6`). Para a versão atual (**v12.0.0**), consulte o [`README.md`](../README.md) na raiz do repositório.
+
+# BPM — Baía na Palma da Mão (v10 / v11 — Histórico)
 
 Protótipo modular de utilidade pública para Baía da Traição — PB, consolidando os **Ciclos 1, 2 e 3** (central viva de serviços, confiabilidade de dados/fluxo de chamados e acabamento de acessibilidade/desempenho).
 
-Esta entrega v9 mantém a estrutura HTML/CSS/JavaScript sem build step e adiciona correções de UX, validação de backup e proteção contra exibição automática de dados demo antigos. O schema de persistência continua na versão 6; v9 é a versão do produto, não uma alteração de schema.
+Esta entrega histórica mantém a estrutura HTML/CSS/JavaScript sem build step e adiciona correções de UX, validação de backup e proteção contra exibição automática de dados demo antigos. O schema de persistência permanece na versão 6.
 
 ## Revisão v9
 

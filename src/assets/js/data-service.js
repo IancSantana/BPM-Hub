@@ -4,6 +4,24 @@
   const TICKET_VOTES_KEY = "bpm_chamados_votes_v10";
   const TICKET_SORT_KEY = "bpm_chamados_sort_v10";
   const SCHEMA_VERSION = 6;
+  const PRODUCT_VERSION = "12.0.0";
+
+  const FALLBACK_MANIFEST = {
+    project: "BPM — Baía na Palma da Mão",
+    version: PRODUCT_VERSION,
+    schemaVersion: SCHEMA_VERSION,
+    addons: [
+      {
+        id: "informacoes-servicos",
+        name: "Informações e Serviços",
+        version: "1.0.0",
+        enabledByDefault: true,
+        entry: "addons/informacoes-servicos/addon.json",
+        description: "Central de postos de saúde com status atualizado, ações comunitárias, eventos da prefeitura, serviços públicos e contatos diretos.",
+        tabs: ["saude", "acoes", "eventos", "servicos"]
+      }
+    ]
+  };
 
   function safeGetStorage(key) {
     try {
@@ -61,7 +79,7 @@
       accent: "floresta",
       customAccent: "#146c35",
       contrast: "forte",
-      tideAnimation: !prefersReducedMotion(),
+      tideAnimation: true,
       smoothScroll: !prefersReducedMotion()
     };
   }
@@ -71,6 +89,10 @@
       return structuredClone(obj);
     }
     return JSON.parse(JSON.stringify(obj));
+  }
+
+  function isPlainObject(value) {
+    return Boolean(value && typeof value === "object" && !Array.isArray(value));
   }
 
   function isDemoMode() {
@@ -170,13 +192,38 @@
     };
   }
 
-  function createDefaultAddon(enabled) {
+  function normalizeAddonDescriptor(raw, defaults) {
+    const def = isPlainObject(defaults) ? defaults : {};
+    const id = String((raw && raw.id) || def.id || "").trim();
+    if (!id) return null;
+    const tabs = Array.isArray(raw && raw.tabs)
+      ? raw.tabs.map((t) => String(t)).filter(Boolean)
+      : (Array.isArray(def.tabs) ? def.tabs.slice() : []);
     return {
-      id: "informacoes-servicos",
-      name: "Informações e Serviços",
+      id,
+      name: String((raw && raw.name) || def.name || id),
+      version: String((raw && raw.version) || def.version || "1.0.0"),
+      installed: raw && raw.installed !== undefined ? raw.installed !== false : true,
+      enabled: raw && raw.enabled !== undefined
+        ? raw.enabled !== false
+        : (def.enabledByDefault !== undefined ? def.enabledByDefault !== false : true),
+      description: String((raw && raw.description) || def.description || ""),
+      entry: String((raw && raw.entry) || def.entry || ""),
+      tabs
+    };
+  }
+
+  function createDefaultAddon(enabled) {
+    const def = FALLBACK_MANIFEST.addons[0];
+    return {
+      id: def.id,
+      name: def.name,
+      version: def.version,
       installed: true,
       enabled: enabled !== false,
-      description: "Central de postos de saúde com status atualizado, ações comunitárias, eventos da prefeitura, serviços públicos e contatos diretos."
+      description: def.description,
+      entry: def.entry,
+      tabs: def.tabs.slice()
     };
   }
 
@@ -233,41 +280,129 @@
     return allowed.includes(status) ? status : "aberto";
   }
 
-  function normalizeAddonList(rawAddons) {
+  function normalizeAddonList(rawAddons, manifestAddons) {
     const obsolete = new Set(["addons-map-baia", "telefones-uteis", "guia-praias", "saude-postos"]);
-    let unified = null;
+    const manifestSource = Array.isArray(manifestAddons) && manifestAddons.length
+      ? manifestAddons.filter(function (item) { return isPlainObject(item) && item.id; })
+      : FALLBACK_MANIFEST.addons;
+    const manifestMap = new Map(manifestSource.map(function (item) { return [String(item.id), item]; }));
+
     let legacyHealthEnabled = null;
+    const seenIds = new Set();
+    const result = [];
 
     if (Array.isArray(rawAddons)) {
       for (const a of rawAddons) {
-        if (!a || !a.id) continue;
-        if (a.id === "informacoes-servicos") {
-          unified = {
-            id: "informacoes-servicos",
-            name: "Informações e Serviços",
-            installed: a.installed !== false,
-            enabled: a.enabled !== false,
-            description: a.description || createDefaultAddon(true).description
-          };
-        } else if (a.id === "saude-postos") {
+        if (!isPlainObject(a) || !a.id) continue;
+        const id = String(a.id).trim();
+        if (!id) continue;
+        if (id === "saude-postos") {
           legacyHealthEnabled = a.installed !== false && a.enabled !== false;
-        } else if (obsolete.has(a.id)) {
           continue;
+        }
+        if (obsolete.has(id) || seenIds.has(id)) {
+          continue;
+        }
+        const normalized = normalizeAddonDescriptor(a, manifestMap.get(id));
+        if (normalized) {
+          seenIds.add(id);
+          result.push(normalized);
         }
       }
     }
 
-    if (!unified) {
-      unified = createDefaultAddon(legacyHealthEnabled === null ? true : legacyHealthEnabled);
+    for (const def of manifestSource) {
+      const defId = String(def.id || "").trim();
+      if (!defId || seenIds.has(defId) || obsolete.has(defId)) continue;
+      const enabledDefault = defId === "informacoes-servicos" && legacyHealthEnabled !== null
+        ? legacyHealthEnabled
+        : def.enabledByDefault !== false;
+      const created = normalizeAddonDescriptor({ ...def, installed: true, enabled: enabledDefault }, def);
+      if (created) {
+        seenIds.add(defId);
+        result.push(created);
+      }
     }
-    return [unified];
+
+    if (!result.length) {
+      result.push(createDefaultAddon(legacyHealthEnabled === null ? true : legacyHealthEnabled));
+    }
+
+    return result;
+  }
+
+  function validateManifest(manifest) {
+    if (!isPlainObject(manifest) || !Array.isArray(manifest.addons)) {
+      return { ok: false, message: "Manifesto de addons inválido." };
+    }
+    const validAddons = manifest.addons.filter(function (item) {
+      return isPlainObject(item) && typeof item.id === "string" && item.id.trim().length > 0;
+    });
+    return {
+      ok: true,
+      manifest: {
+        project: String(manifest.project || FALLBACK_MANIFEST.project),
+        version: String(manifest.version || PRODUCT_VERSION),
+        schemaVersion: Number(manifest.schemaVersion) || SCHEMA_VERSION,
+        addons: validAddons
+      }
+    };
+  }
+
+  function syncAddonsWithManifest(currentAddons, manifest) {
+    const validated = validateManifest(manifest);
+    const manifestAddons = validated.ok ? validated.manifest.addons : FALLBACK_MANIFEST.addons;
+    const merged = normalizeAddonList(currentAddons, manifestAddons);
+    const manifestMap = new Map(manifestAddons.map(function (item) { return [String(item.id), item]; }));
+    return merged.map(function (addon) {
+      const meta = manifestMap.get(addon.id);
+      if (!meta) return addon;
+      return {
+        ...addon,
+        name: String(meta.name || addon.name),
+        version: String(meta.version || addon.version || "1.0.0"),
+        description: String(meta.description || addon.description || ""),
+        entry: String(meta.entry || addon.entry || ""),
+        tabs: Array.isArray(meta.tabs) ? meta.tabs.map(String) : (addon.tabs || [])
+      };
+    });
+  }
+
+  async function loadAddonManifest() {
+    const fallback = { ok: true, source: "fallback", manifest: clone(FALLBACK_MANIFEST) };
+    if (typeof window === "undefined" || typeof fetch !== "function") {
+      return fallback;
+    }
+    const protocol = window.location && window.location.protocol;
+    if (protocol === "file:") {
+      return fallback;
+    }
+    const candidates = ["../config/addons-manifest.json", "/config/addons-manifest.json", "/data/addons-manifest.json"];
+    for (const url of candidates) {
+      try {
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) continue;
+        const json = await resp.json();
+        const validated = validateManifest(json);
+        if (validated.ok) {
+          return { ok: true, source: url, manifest: validated.manifest };
+        }
+      } catch (_) {
+        continue;
+      }
+    }
+    return fallback;
   }
 
   function normalizeState(parsed) {
     const base = createEmptyState();
     const nowIso = new Date().toISOString();
     const p = parsed && typeof parsed === "object" ? parsed : {};
-    const validRoutes = new Set(["home", "chamados", "admin", "addon:informacoes-servicos"]);
+    const addons = normalizeAddonList(p.addons);
+    const validRoutes = new Set(["home", "chamados", "admin"]);
+    addons.forEach(function (addon) {
+      validRoutes.add(`addon:${addon.id}`);
+    });
 
     const announcements = Array.isArray(p.announcements)
       ? p.announcements.filter(isPlainObject).map((a, idx) => ({
@@ -395,7 +530,7 @@
       announcements,
       tickets,
       nextTicketSeq: computeNextTicketSeq(tickets, p.nextTicketSeq),
-      addons: normalizeAddonList(p.addons),
+      addons,
       servicesData: {
         saudeUnidades,
         acoesComunitarias,
@@ -481,11 +616,35 @@
     return safeSetStorage(STORAGE_KEY, JSON.stringify(payload));
   }
 
-  function resetState(useDemo) {
+  function tryResetState(useDemo) {
+    const prevMain = safeGetStorage(STORAGE_KEY);
+    const prevVotes = safeGetStorage(TICKET_VOTES_KEY);
+    const prevSort = safeGetStorage(TICKET_SORT_KEY);
     const fresh = useDemo && isDemoMode() ? createDemoState() : createEmptyState();
-    safeRemoveStorage(TICKET_VOTES_KEY);
-    saveState(fresh);
-    return fresh;
+
+    const writeMain = saveState(fresh);
+    if (!writeMain.ok) {
+      return {
+        ok: false,
+        quotaExceeded: writeMain.quotaExceeded,
+        message: writeMain.message || "Não foi possível gravar a base redefinida. Os dados anteriores foram mantidos."
+      };
+    }
+
+    const removeVotes = safeRemoveStorage(TICKET_VOTES_KEY);
+    if (!removeVotes.ok) {
+      if (prevMain.ok && prevMain.value !== null) safeSetStorage(STORAGE_KEY, prevMain.value);
+      if (prevVotes.ok && prevVotes.value !== null) safeSetStorage(TICKET_VOTES_KEY, prevVotes.value);
+      if (prevSort.ok && prevSort.value !== null) safeSetStorage(TICKET_SORT_KEY, prevSort.value);
+      return { ok: false, message: "Não foi possível limpar os apoios salvos. Os dados anteriores foram mantidos." };
+    }
+
+    return { ok: true, state: fresh };
+  }
+
+  function resetState(useDemo) {
+    const res = tryResetState(useDemo);
+    return res.ok ? res.state : (useDemo && isDemoMode() ? createDemoState() : createEmptyState());
   }
 
   function readStoredVotes() {
@@ -513,6 +672,7 @@
     return JSON.stringify(
       {
         app: "BPM — Baía na Palma da Mão",
+        productVersion: PRODUCT_VERSION,
         schemaVersion: SCHEMA_VERSION,
         exportedAt: new Date().toISOString(),
         auxiliary: {
@@ -524,10 +684,6 @@
       null,
       2
     );
-  }
-
-  function isPlainObject(value) {
-    return Boolean(value && typeof value === "object" && !Array.isArray(value));
   }
 
   function normalizeVotesMap(rawVotes) {
@@ -616,18 +772,41 @@
     }
   }
 
+  function restoreStorageSnapshot(key, snap) {
+    if (!snap || !snap.ok) return;
+    if (snap.value === null) {
+      safeRemoveStorage(key);
+    } else {
+      safeSetStorage(key, snap.value);
+    }
+  }
+
   function importBackup(jsonText) {
     const validation = validateBackup(jsonText);
     if (!validation.ok) return validation;
+
+    const prevMain = safeGetStorage(STORAGE_KEY);
+    const prevVotes = safeGetStorage(TICKET_VOTES_KEY);
+    const prevSort = safeGetStorage(TICKET_SORT_KEY);
+
+    const rollback = function () {
+      restoreStorageSnapshot(STORAGE_KEY, prevMain);
+      restoreStorageSnapshot(TICKET_VOTES_KEY, prevVotes);
+      restoreStorageSnapshot(TICKET_SORT_KEY, prevSort);
+    };
+
     const writeRes = saveState(validation.state);
     if (!writeRes.ok) {
       return {
         ok: false,
+        quotaExceeded: writeRes.quotaExceeded,
         message: writeRes.message || "Não foi possível gravar o backup. Os dados anteriores foram mantidos."
       };
     }
+
+    let votesRes = { ok: true };
     if (validation.auxiliary && validation.auxiliary.ticketVotes !== null) {
-      safeSetStorage(TICKET_VOTES_KEY, JSON.stringify(validation.auxiliary.ticketVotes));
+      votesRes = safeSetStorage(TICKET_VOTES_KEY, JSON.stringify(validation.auxiliary.ticketVotes));
     } else {
       const validIds = new Set(validation.state.tickets.map(function (t) { return String(t.id); }));
       const existingVotes = readStoredVotes();
@@ -636,14 +815,33 @@
         if (validIds.has(id)) filteredVotes[id] = existingVotes[id];
       });
       if (Object.keys(filteredVotes).length) {
-        safeSetStorage(TICKET_VOTES_KEY, JSON.stringify(filteredVotes));
+        votesRes = safeSetStorage(TICKET_VOTES_KEY, JSON.stringify(filteredVotes));
       } else {
-        safeRemoveStorage(TICKET_VOTES_KEY);
+        votesRes = safeRemoveStorage(TICKET_VOTES_KEY);
       }
     }
-    if (validation.auxiliary && validation.auxiliary.ticketSort) {
-      safeSetStorage(TICKET_SORT_KEY, validation.auxiliary.ticketSort);
+
+    if (!votesRes.ok) {
+      rollback();
+      return {
+        ok: false,
+        quotaExceeded: Boolean(votesRes.quotaExceeded),
+        message: votesRes.message || "Falha ao restaurar apoios dos chamados. O estado anterior foi restaurado integralmente."
+      };
     }
+
+    if (validation.auxiliary && validation.auxiliary.ticketSort) {
+      const sortRes = safeSetStorage(TICKET_SORT_KEY, validation.auxiliary.ticketSort);
+      if (!sortRes.ok) {
+        rollback();
+        return {
+          ok: false,
+          quotaExceeded: Boolean(sortRes.quotaExceeded),
+          message: sortRes.message || "Falha ao restaurar ordenação dos chamados. O estado anterior foi restaurado integralmente."
+        };
+      }
+    }
+
     return { ok: true, state: validation.state, message: "Backup restaurado com sucesso." };
   }
 
@@ -667,6 +865,8 @@
     TICKET_VOTES_KEY,
     TICKET_SORT_KEY,
     SCHEMA_VERSION,
+    PRODUCT_VERSION,
+    FALLBACK_MANIFEST,
     clone,
     isDemoMode,
     prefersReducedMotion,
@@ -679,6 +879,9 @@
     formatDateShortBR,
     formatDateTimeBR,
     computeNextTicketSeq,
+    normalizeAddonList,
+    syncAddonsWithManifest,
+    loadAddonManifest,
     safeGetItem: function (key) {
       const res = safeGetStorage(key);
       return res.ok ? res.value : null;
@@ -687,6 +890,7 @@
     safeRemoveItem: safeRemoveStorage,
     getState,
     saveState,
+    tryResetState,
     resetState,
     exportBackup,
     validateBackup,

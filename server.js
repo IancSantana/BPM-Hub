@@ -5,26 +5,44 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+export function createApp() {
+  const app = express();
 
-app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.static(path.join(__dirname, 'src')));
-app.use('/src', express.static(path.join(__dirname, 'src')));
-app.use('/config', express.static(path.join(__dirname, 'config')));
+  app.disable('x-powered-by');
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    next();
+  });
 
-app.get('/data/addons-manifest.json', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'config', 'addons-manifest.json'));
-});
+  app.use(express.static(path.join(__dirname, 'public')));
+  app.use(express.static(path.join(__dirname, 'src')));
+  app.use('/src', express.static(path.join(__dirname, 'src')));
+  app.use('/config', express.static(path.join(__dirname, 'config')));
 
-app.use((req, res, next) => {
-  if (req.method !== 'GET') return next();
-  if (path.extname(req.path)) {
-    return res.status(404).send('Not found');
-  }
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
+  app.get('/data/addons-manifest.json', (_req, res) => {
+    res.sendFile(path.join(__dirname, 'config', 'addons-manifest.json'));
+  });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`BPM server running on http://0.0.0.0:${PORT}`);
-});
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (path.extname(req.path)) {
+      return res.status(404).send('Not found');
+    }
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  });
+
+  return app;
+}
+
+export function startServer(port = Number(process.env.PORT) || 3000, host = '0.0.0.0') {
+  const app = createApp();
+  return app.listen(port, host, () => {
+    if (process.env.BPM_SERVER_QUIET !== '1') {
+      console.log(`BPM server running on http://${host}:${port}`);
+    }
+  });
+}
+
+if (process.env.BPM_SERVER_NO_AUTOSTART !== '1') {
+  startServer();
+}

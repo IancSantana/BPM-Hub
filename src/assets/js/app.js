@@ -6,78 +6,78 @@
     calma: {
       id: "calma",
       label: "Calma",
-      levelRatio: 0.64,
-      amp1: 7.5,
-      amp2: 5,
-      speed1: 0.024,
+      levelRatio: 0.62,
+      amp1: 13,
+      amp2: 8,
+      speed1: 0.03,
       rainCount: 0,
       lightning: false,
-      skyTop: "rgba(14, 116, 144, 0.03)",
-      skyBottom: "rgba(14, 116, 144, 0.14)",
-      waveBackTop: "rgba(45, 212, 191, 0.24)",
-      waveBackBottom: "rgba(15, 118, 110, 0.32)",
-      waveTop: "rgba(13, 148, 136, 0.38)",
-      waveFrontTop: "rgba(14, 96, 115, 0.52)",
-      waveBottom: "rgba(15, 41, 66, 0.68)",
-      crestSoft: "rgba(255, 255, 255, 0.48)",
-      crest: "rgba(255, 255, 255, 0.88)"
+      skyTop: "rgba(14, 116, 144, 0.04)",
+      skyBottom: "rgba(14, 116, 144, 0.18)",
+      waveBackTop: "rgba(45, 212, 191, 0.34)",
+      waveBackBottom: "rgba(15, 118, 110, 0.44)",
+      waveTop: "rgba(13, 148, 136, 0.52)",
+      waveFrontTop: "rgba(14, 116, 144, 0.72)",
+      waveBottom: "rgba(15, 41, 66, 0.86)",
+      crestSoft: "rgba(255, 255, 255, 0.62)",
+      crest: "rgba(255, 255, 255, 0.96)"
     },
     moderada: {
       id: "moderada",
       label: "Moderada",
-      levelRatio: 0.56,
-      amp1: 11.5,
-      amp2: 7.5,
-      speed1: 0.042,
+      levelRatio: 0.58,
+      amp1: 16.5,
+      amp2: 11,
+      speed1: 0.046,
       rainCount: 0,
       lightning: false,
-      skyTop: "rgba(14, 96, 115, 0.05)",
-      skyBottom: "rgba(15, 41, 66, 0.18)",
-      waveBackTop: "rgba(56, 189, 248, 0.24)",
-      waveBackBottom: "rgba(14, 96, 115, 0.38)",
-      waveTop: "rgba(14, 116, 144, 0.44)",
-      waveFrontTop: "rgba(15, 58, 92, 0.58)",
-      waveBottom: "rgba(15, 41, 66, 0.74)",
-      crestSoft: "rgba(224, 242, 254, 0.52)",
-      crest: "rgba(255, 255, 255, 0.90)"
+      skyTop: "rgba(14, 96, 115, 0.06)",
+      skyBottom: "rgba(15, 41, 66, 0.22)",
+      waveBackTop: "rgba(56, 189, 248, 0.34)",
+      waveBackBottom: "rgba(14, 96, 115, 0.48)",
+      waveTop: "rgba(14, 116, 144, 0.56)",
+      waveFrontTop: "rgba(15, 58, 92, 0.72)",
+      waveBottom: "rgba(15, 41, 66, 0.88)",
+      crestSoft: "rgba(224, 242, 254, 0.62)",
+      crest: "rgba(255, 255, 255, 0.96)"
     },
     chuva: {
       id: "chuva",
       label: "Chuva",
-      levelRatio: 0.50,
-      amp1: 14.5,
-      amp2: 9,
-      speed1: 0.058,
-      rainCount: 62,
+      levelRatio: 0.54,
+      amp1: 20,
+      amp2: 13.5,
+      speed1: 0.064,
+      rainCount: 68,
       lightning: false,
-      skyTop: "rgba(15, 41, 66, 0.12)",
-      skyBottom: "rgba(15, 23, 42, 0.26)",
-      waveBackTop: "rgba(100, 116, 139, 0.28)",
-      waveBackBottom: "rgba(30, 58, 95, 0.46)",
-      waveTop: "rgba(30, 64, 115, 0.46)",
-      waveFrontTop: "rgba(15, 41, 66, 0.64)",
-      waveBottom: "rgba(12, 27, 42, 0.80)",
-      crestSoft: "rgba(219, 234, 254, 0.52)",
-      crest: "rgba(241, 245, 249, 0.90)"
+      skyTop: "rgba(15, 41, 66, 0.14)",
+      skyBottom: "rgba(15, 23, 42, 0.30)",
+      waveBackTop: "rgba(100, 116, 139, 0.36)",
+      waveBackBottom: "rgba(30, 58, 95, 0.54)",
+      waveTop: "rgba(30, 64, 115, 0.56)",
+      waveFrontTop: "rgba(15, 41, 66, 0.74)",
+      waveBottom: "rgba(12, 27, 42, 0.88)",
+      crestSoft: "rgba(219, 234, 254, 0.62)",
+      crest: "rgba(241, 245, 249, 0.95)"
     },
     tempestade: {
       id: "tempestade",
       label: "Tempestade",
-      levelRatio: 0.44,
-      amp1: 19,
-      amp2: 11.5,
-      speed1: 0.088,
-      rainCount: 120,
+      levelRatio: 0.5,
+      amp1: 24,
+      amp2: 16,
+      speed1: 0.092,
+      rainCount: 124,
       lightning: true,
-      skyTop: "rgba(8, 19, 29, 0.24)",
-      skyBottom: "rgba(2, 6, 23, 0.40)",
-      waveBackTop: "rgba(71, 85, 105, 0.28)",
-      waveBackBottom: "rgba(15, 23, 42, 0.60)",
-      waveTop: "rgba(14, 96, 115, 0.44)",
-      waveFrontTop: "rgba(15, 41, 66, 0.74)",
-      waveBottom: "rgba(6, 16, 25, 0.90)",
-      crestSoft: "rgba(226, 232, 240, 0.56)",
-      crest: "rgba(248, 250, 252, 0.94)"
+      skyTop: "rgba(8, 19, 29, 0.26)",
+      skyBottom: "rgba(2, 6, 23, 0.44)",
+      waveBackTop: "rgba(71, 85, 105, 0.36)",
+      waveBackBottom: "rgba(15, 23, 42, 0.66)",
+      waveTop: "rgba(14, 96, 115, 0.56)",
+      waveFrontTop: "rgba(15, 41, 66, 0.82)",
+      waveBottom: "rgba(6, 16, 25, 0.94)",
+      crestSoft: "rgba(226, 232, 240, 0.66)",
+      crest: "rgba(248, 250, 252, 0.98)"
     }
   };
 
@@ -96,6 +96,9 @@
 
   const initialLoad = ds.getState();
   let state = initialLoad.state;
+  let loadedManifestInfo = ds.FALLBACK_MANIFEST || null;
+  let pendingRouteTransition = true;
+  let pendingTabTransition = false;
   let healthFilter = "todos";
   let ticketFilter = "todos";
   let ticketSearch = "";
@@ -122,8 +125,9 @@
   function saveTicketVotes(votes) {
     const res = ds.safeSetItem(TICKET_VOTES_KEY, JSON.stringify(votes));
     if (res && res.ok === false && typeof showToast === "function") {
-      showToast(res.message || "Não foi possível salvar seu apoio localmente.", "warn");
+      showToast(res.message || "Não foi possível salvar seu apoio localmente.", "error");
     }
+    return res;
   }
 
   function getTicketVoteState(ticket, votesMap) {
@@ -149,7 +153,10 @@
     const nextVoted = !current.userVoted;
     const nextCount = Math.max(0, current.count + (nextVoted ? 1 : -1));
     votes[String(ticket.id)] = { count: nextCount, userVoted: nextVoted };
-    saveTicketVotes(votes);
+    const saveRes = saveTicketVotes(votes);
+    if (saveRes && saveRes.ok === false) {
+      return;
+    }
     if (typeof showToast === "function") {
       showToast(nextVoted ? "Apoio registrado no chamado " + ticket.id + "." : "Apoio removido do chamado " + ticket.id + ".", "info");
     }
@@ -163,12 +170,28 @@
   let confirmCallback = null;
   let allowStaleDemoDataForSession = false;
 
-  function save() {
+  function save(options) {
+    const opts = options || {};
     const res = ds.saveState(state);
-    if (res && res.ok === false) {
-      showToast(res.message || "Não foi possível gravar as alterações no armazenamento local.", "warn");
+    if (res && res.ok === false && !opts.silent) {
+      showToast(res.message || "Não foi possível gravar as alterações no armazenamento local.", "error");
     }
     return res;
+  }
+
+  function commitStateMutation(mutator, options) {
+    const opts = options || {};
+    const snapshot = ds.clone(state);
+    mutator(state);
+    const res = ds.saveState(state);
+    if (res && res.ok === false) {
+      state = snapshot;
+      if (!opts.silent) {
+        showToast(res.message || "Não foi possível gravar as alterações. O estado anterior foi mantido.", "error");
+      }
+      return { ok: false, res };
+    }
+    return { ok: true, res };
   }
 
   function escapeHtml(str) {
@@ -311,6 +334,8 @@
     document.body.dataset.bg = p.bg || "costeiro";
     document.body.dataset.accent = p.accent || "floresta";
     document.body.dataset.contrast = p.contrast || "forte";
+    const tideOn = p.tideAnimation !== false;
+    document.body.dataset.tideAnim = String(tideOn);
     const smoothOn = p.smoothScroll !== false;
     document.body.dataset.smoothScroll = String(smoothOn);
     document.documentElement.style.scrollBehavior = smoothOn ? "smooth" : "auto";
@@ -319,17 +344,35 @@
       const baseSurface = p.theme === "noturno" ? "#13221b" : (p.theme === "papel" ? "#fcfaf5" : "#ffffff");
       const darkTone = darkenHex(p.customAccent, 0.24);
       const contrastTone = getContrastText(p.customAccent);
+      let navBg = mixHex(p.customAccent, "#081217", p.theme === "noturno" ? 0.22 : 0.34);
+      let guard = 0;
+      while ((1.05 / (getRelativeLuminance(navBg) + 0.05)) < 6.5 && guard < 8) {
+        navBg = darkenHex(navBg, 0.22);
+        guard += 1;
+      }
+      const navBgAlt = mixHex(p.customAccent, navBg, 0.26);
+      const navMuted = mixHex(p.customAccent, "#e2edf2", 0.22);
       document.body.style.setProperty("--accent", p.customAccent);
       document.body.style.setProperty("--accent-dark", darkTone);
       document.body.style.setProperty("--accent-contrast", contrastTone);
       document.body.style.setProperty("--accent-soft", mixHex(p.customAccent, baseSurface, 0.16));
       document.body.style.setProperty("--accent-border", mixHex(p.customAccent, "#9fc3ae", 0.52));
+      document.body.style.setProperty("--nav-bg", navBg);
+      document.body.style.setProperty("--nav-bg-alt", navBgAlt);
+      document.body.style.setProperty("--nav-text", "#f5f9fb");
+      document.body.style.setProperty("--nav-muted", navMuted);
+      document.body.style.setProperty("--nav-border", "rgba(255, 255, 255, 0.16)");
     } else {
       document.body.style.removeProperty("--accent");
       document.body.style.removeProperty("--accent-dark");
       document.body.style.removeProperty("--accent-contrast");
       document.body.style.removeProperty("--accent-soft");
       document.body.style.removeProperty("--accent-border");
+      document.body.style.removeProperty("--nav-bg");
+      document.body.style.removeProperty("--nav-bg-alt");
+      document.body.style.removeProperty("--nav-text");
+      document.body.style.removeProperty("--nav-muted");
+      document.body.style.removeProperty("--nav-border");
     }
 
     const picker = document.getElementById("custom-accent-picker");
@@ -338,10 +381,11 @@
       const val = p.customAccent || "#146c35";
       picker.value = val;
       hexLabel.textContent = val;
+      hexLabel.style.borderColor = val;
     }
 
     document.querySelectorAll("[data-pref-tide-anim]").forEach(function (btn) {
-      const active = Boolean(p.tideAnimation) === (btn.dataset.prefTideAnim === "true");
+      const active = Boolean(p.tideAnimation !== false) === (btn.dataset.prefTideAnim === "true");
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
@@ -372,10 +416,20 @@
     });
   }
 
-  function getServicesAddon() {
-    return state.addons.find(function (a) {
-      return a.id === "informacoes-servicos";
+  function getAddonById(id) {
+    return (state.addons || []).find(function (a) {
+      return a.id === id;
     });
+  }
+
+  function getActiveAddons() {
+    return (state.addons || []).filter(function (a) {
+      return a && a.installed && a.enabled;
+    });
+  }
+
+  function getServicesAddon() {
+    return getAddonById("informacoes-servicos");
   }
 
   function isServicesAddonActive() {
@@ -466,26 +520,32 @@
     if (wasOpen && document.body.contains(menuButton)) menuButton.focus();
   }
 
+  function smoothScrollToTop() {
+    if (typeof window.scrollTo !== "function") return;
+    const smoothOn = !(state.prefs && state.prefs.smoothScroll === false);
+    window.scrollTo({ top: 0, behavior: smoothOn ? "smooth" : "auto" });
+  }
+
   function navigateTo(route) {
+    const routeChanged = state.activeRoute !== route;
     state.activeRoute = route;
-    save();
+    pendingRouteTransition = routeChanged;
+    save({ silent: true });
     closeMobileSidebar();
     renderApp();
-    if (typeof window.scrollTo === "function") {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
+    smoothScrollToTop();
+    const routeAddon = route.startsWith("addon:") ? getAddonById(route.slice(6)) : null;
     const titles = {
       home: "Início",
       chamados: "Chamados",
-      admin: "Admin",
-      "addon:informacoes-servicos": "Informações e Serviços"
+      admin: "Admin"
     };
-    announce(`Página ${titles[route] || "Início"} carregada.`);
+    announce(`Página ${(routeAddon && routeAddon.name) || titles[route] || "Início"} carregada.`);
   }
 
   function renderSidebar() {
     const nav = document.getElementById("sidebar-nav");
-    const servicesOn = isServicesAddonActive();
+    const activeAddons = getActiveAddons();
 
     let html = `
       <div class="nav-section-title">Principal</div>
@@ -495,15 +555,15 @@
       </button>
     `;
 
-    if (servicesOn) {
-      const routeId = "addon:informacoes-servicos";
+    activeAddons.forEach(function (addon) {
+      const routeId = `addon:${addon.id}`;
       html += `
-        <button type="button" class="nav-item ${state.activeRoute === routeId ? "active" : ""}" data-route="${routeId}" ${state.activeRoute === routeId ? 'aria-current="page"' : ""}>
+        <button type="button" class="nav-item ${state.activeRoute === routeId ? "active" : ""}" data-route="${escapeHtml(routeId)}" ${state.activeRoute === routeId ? 'aria-current="page"' : ""}>
           <span class="nav-dot" aria-hidden="true"></span>
-          <span class="nav-label">Informações e Serviços</span>
+          <span class="nav-label">${escapeHtml(addon.name)}</span>
         </button>
       `;
-    }
+    });
 
     html += `
       <button type="button" class="nav-item ${state.activeRoute === "chamados" ? "active" : ""}" data-route="chamados" ${state.activeRoute === "chamados" ? 'aria-current="page"' : ""}>
@@ -540,8 +600,9 @@
         renderApp();
       });
     } else {
-      const modeLabel = ds.isDemoMode() ? "Demo local" : "Produção";
-      const badgeClass = ds.isDemoMode() ? "pill-warn" : "pill-green";
+      const demoActive = ds.isDemoMode() || Boolean(state.demoLoaded);
+      const modeLabel = demoActive ? "Demo fictício" : "Produção";
+      const badgeClass = demoActive ? "pill-warn" : "pill-green";
       footer.innerHTML = `
         <div class="admin-status-chip">
           <span class="sidebar-footer-text">Modo Cidadão</span>
@@ -923,6 +984,10 @@
         }).join("")
       : `<div class="empty-state">Nenhum chamado resolvido até o momento.</div>`;
 
+    const demoBannerTag = (ds.isDemoMode() || state.demoLoaded)
+      ? "Dados demonstrativos locais (exemplos fictícios)"
+      : "Modo local sem servidor";
+
     return `
       <div class="atlas-home">
         <section class="atlas-hero-band" aria-label="Apresentação do portal">
@@ -932,7 +997,7 @@
             <p class="atlas-hero-desc">Boletim comunitário com acesso rápido a unidades de saúde, avisos de água e energia, serviços locais e registro de chamados.</p>
           </div>
           <div class="atlas-hero-meta">
-            <span class="atlas-mode-tag">${ds.isDemoMode() ? "Protótipo demonstrativo local" : "Modo local sem servidor"}</span>
+            <span class="atlas-mode-tag">${demoBannerTag}</span>
           </div>
         </section>
 
@@ -946,12 +1011,10 @@
           <div class="doc-kicker">Condição costeira (ilustrativa)</div>
           <h2 class="doc-heading">Maré do dia</h2>
           <div class="tide-feature stage-${st.id}">
-            ${animEnabled ? `
-              <div class="tide-bg-layer stage-${st.id}">
-                <canvas id="tide-canvas" class="tide-canvas"></canvas>
-                <div id="tide-lightning" class="tide-lightning"></div>
-              </div>
-            ` : ""}
+            <div class="tide-bg-layer stage-${st.id}${animEnabled ? "" : " is-static"}">
+              <canvas id="tide-canvas" class="tide-canvas"></canvas>
+              <div id="tide-lightning" class="tide-lightning"></div>
+            </div>
             <div class="tide-feature-content">
               <div class="tide-status-bar">
                 <div class="tide-badges-wrap">
@@ -970,6 +1033,7 @@
                   <span>Maré alta às ${escapeHtml(state.tide.highTime)}</span>
                 </div>
               </div>
+              <div class="tide-wave-horizon" aria-hidden="true"></div>
               <div class="tide-footer-bar">
                 <div class="tide-notes">
                   <span>${tideHasReading ? "Estágio informado manualmente no painel Admin." : "Nenhuma leitura de maré cadastrada."}</span>
@@ -1736,38 +1800,47 @@
     }
 
     if (tab === "addons") {
-      const addon = getServicesAddon();
-      if (addon && addon.installed) {
+      const addons = state.addons || [];
+      if (!addons.length) {
+        return `<div class="empty-state">Nenhum módulo registrado no manifesto atual.</div>`;
+      }
+      const installedRows = addons.map(function (addon) {
+        const isServices = addon.id === "informacoes-servicos";
+        if (addon.installed) {
+          return `
+            <div class="addon-admin-row" data-addon-row="${escapeHtml(addon.id)}">
+              <div class="addon-admin-info">
+                <strong>${escapeHtml(addon.name)} <span class="pill pill-muted">v${escapeHtml(addon.version || "1.0.0")}</span></strong>
+                <span>${escapeHtml(addon.description || "Módulo registrado via manifesto.")}</span>
+              </div>
+              <div class="addon-admin-actions">
+                <label class="switch-label">
+                  <input type="checkbox" ${isServices ? 'id="chk-addon-services"' : ""} data-addon-toggle="${escapeHtml(addon.id)}" ${addon.enabled ? "checked" : ""} />
+                  ${addon.enabled ? "Ativo" : "Desativado"}
+                </label>
+                <button type="button" class="btn-danger btn-sm" ${isServices ? 'id="btn-delete-services-addon"' : ""} data-addon-remove="${escapeHtml(addon.id)}">Remover módulo</button>
+              </div>
+            </div>
+          `;
+        }
         return `
-          <p class="doc-muted" style="margin-bottom:12px;">Os módulos estáticos antigos (mapa e telefones soltos) foram removidos. Ao desativar ou remover o módulo abaixo, ele some imediatamente da barra lateral e dos destaques da tela Início.</p>
-          <div class="addon-admin-row">
-            <div class="addon-admin-info">
-              <strong>${escapeHtml(addon.name)}</strong>
-              <span>${escapeHtml(addon.description)}</span>
-            </div>
-            <div class="addon-admin-actions">
-              <label class="switch-label">
-                <input type="checkbox" id="chk-addon-services" ${addon.enabled ? "checked" : ""} />
-                ${addon.enabled ? "Ativo" : "Desativado"}
-              </label>
-              <button type="button" class="btn-danger btn-sm" id="btn-delete-services-addon">Remover módulo</button>
-            </div>
+          <div class="empty-state" style="margin-bottom:10px;" data-addon-row="${escapeHtml(addon.id)}">
+            <p style="margin-bottom:10px;">O módulo <strong>${escapeHtml(addon.name)}</strong> foi removido da barra lateral.</p>
+            <button type="button" class="btn-outline btn-sm" ${isServices ? 'id="btn-reinstall-services-addon"' : ""} data-addon-reinstall="${escapeHtml(addon.id)}">Reinstalar módulo</button>
           </div>
         `;
-      }
+      }).join("");
 
       return `
-        <div class="empty-state">
-          <p style="margin-bottom:10px;">O módulo <strong>Informações e Serviços</strong> foi removido da barra lateral.</p>
-          <button type="button" class="btn-outline btn-sm" id="btn-reinstall-services-addon">Reinstalar módulo vazio</button>
-        </div>
+        <p class="doc-muted" style="margin-bottom:12px;">Módulos registrados dinamicamente a partir do manifesto de configuração (${escapeHtml(String((loadedManifestInfo && loadedManifestInfo.version) || ds.PRODUCT_VERSION || "12.0.0"))}). Ao desativar ou remover um módulo, ele sai imediatamente da barra lateral e dos destaques.</p>
+        ${installedRows}
       `;
     }
 
     return `
       <div class="diag-grid">
-        <div class="diag-card"><span>Schema local</span><strong>v${ds.SCHEMA_VERSION}</strong></div>
-        <div class="diag-card"><span>Ambiente</span><strong>${ds.isDemoMode() ? "Demo local" : "Produção"}</strong></div>
+        <div class="diag-card"><span>Versão / Schema</span><strong>v${escapeHtml(String(ds.PRODUCT_VERSION || "12.0.0"))} · s${ds.SCHEMA_VERSION}</strong></div>
+        <div class="diag-card"><span>Ambiente</span><strong>${ds.isDemoMode() || state.demoLoaded ? "Demo local" : "Produção"}</strong></div>
         <div class="diag-card"><span>Chamados</span><strong>${state.tickets.length}</strong></div>
         <div class="diag-card"><span>Próximo protocolo</span><strong>BPM-${state.nextTicketSeq}</strong></div>
       </div>
@@ -1834,10 +1907,11 @@
     }
 
     enhanceAccessibleTablists();
-      document.querySelectorAll("[data-admintab]").forEach(function (btn) {
+    document.querySelectorAll("[data-admintab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.adminTab = btn.dataset.admintab;
-        save();
+        pendingTabTransition = true;
+        save({ silent: true });
         renderApp();
       });
     });
@@ -1846,9 +1920,9 @@
       btn.addEventListener("click", function () {
         const id = btn.dataset.ubsId;
         const st = btn.dataset.ubsQuickStatus;
-        const unit = state.servicesData.saudeUnidades.find(function (u) { return u.id === id; });
-        if (!unit) return;
-        if (st === "em_outro_ponto" && !unit.localAlternativo.trim()) {
+        const existing = state.servicesData.saudeUnidades.find(function (u) { return u.id === id; });
+        if (!existing) return;
+        if (st === "em_outro_ponto" && !existing.localAlternativo.trim()) {
           showToast("Informe o local alternativo abaixo antes de marcar 'Em outro ponto'.", "warn");
           const form = Array.from(document.querySelectorAll(".form-ubs-edit")).find(function (f) {
             return f.dataset.ubsId === id;
@@ -1857,10 +1931,14 @@
           if (inp) inp.focus();
           return;
         }
-        unit.status = st;
-        unit.atualizadoEm = new Date().toISOString();
-        save();
-        showToast(`${unit.nome}: status atualizado para ${HEALTH_STATUS_META[st].label}.`, "success");
+        const tx = commitStateMutation(function (draft) {
+          const target = draft.servicesData.saudeUnidades.find(function (u) { return u.id === id; });
+          if (!target) return;
+          target.status = st;
+          target.atualizadoEm = new Date().toISOString();
+        });
+        if (!tx.ok) return;
+        showToast(`${existing.nome}: status atualizado para ${HEALTH_STATUS_META[st].label}.`, "success");
         renderApp();
       });
     });
@@ -1869,23 +1947,27 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         const id = form.dataset.ubsId;
-        const unit = state.servicesData.saudeUnidades.find(function (u) { return u.id === id; });
-        if (!unit) return;
+        const existing = state.servicesData.saudeUnidades.find(function (u) { return u.id === id; });
+        if (!existing) return;
         const fd = new FormData(form);
         const alt = String(fd.get("localAlternativo") || "").trim();
         const err = form.querySelector(".ubs-err");
-        if (unit.status === "em_outro_ponto" && alt.length < 3) {
+        if (existing.status === "em_outro_ponto" && alt.length < 3) {
           err.textContent = "O local alternativo é obrigatório quando a unidade está em outro ponto.";
           err.classList.remove("hidden");
           return;
         }
         err.classList.add("hidden");
-        unit.horario = String(fd.get("horario") || "").trim();
-        unit.validoAte = String(fd.get("validoAte") || "").trim();
-        unit.localAlternativo = alt;
-        unit.observacao = String(fd.get("observacao") || "").trim();
-        unit.atualizadoEm = new Date().toISOString();
-        save();
+        const tx = commitStateMutation(function (draft) {
+          const target = draft.servicesData.saudeUnidades.find(function (u) { return u.id === id; });
+          if (!target) return;
+          target.horario = String(fd.get("horario") || "").trim();
+          target.validoAte = String(fd.get("validoAte") || "").trim();
+          target.localAlternativo = alt;
+          target.observacao = String(fd.get("observacao") || "").trim();
+          target.atualizadoEm = new Date().toISOString();
+        });
+        if (!tx.ok) return;
         showToast("Informações da unidade salvas.", "success");
         renderApp();
       });
@@ -1895,8 +1977,10 @@
       btn.addEventListener("click", function () {
         const id = btn.dataset.ubsId;
         openConfirm("Remover unidade", "Deseja remover esta unidade de saúde da lista?", "Remover", function () {
-          state.servicesData.saudeUnidades = state.servicesData.saudeUnidades.filter(function (u) { return u.id !== id; });
-          save();
+          const tx = commitStateMutation(function (draft) {
+            draft.servicesData.saudeUnidades = draft.servicesData.saudeUnidades.filter(function (u) { return u.id !== id; });
+          });
+          if (!tx.ok) return;
           showToast("Unidade removida.", "info");
           renderApp();
         }, btn);
@@ -1923,18 +2007,21 @@
           err.classList.remove("hidden");
           return;
         }
-        state.servicesData.saudeUnidades.unshift({
-          id: `ubs-${Date.now()}`,
-          nome,
-          setor,
-          status,
-          horario: String(fd.get("horario") || "").trim(),
-          localAlternativo,
-          observacao: String(fd.get("observacao") || "").trim(),
-          validoAte: "",
-          atualizadoEm: new Date().toISOString()
+        err.classList.add("hidden");
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.saudeUnidades.unshift({
+            id: `ubs-${Date.now()}`,
+            nome,
+            setor,
+            status,
+            horario: String(fd.get("horario") || "").trim(),
+            localAlternativo,
+            observacao: String(fd.get("observacao") || "").trim(),
+            validoAte: "",
+            atualizadoEm: new Date().toISOString()
+          });
         });
-        save();
+        if (!tx.ok) return;
         showToast("Unidade de saúde cadastrada.", "success");
         renderApp();
       });
@@ -1955,18 +2042,21 @@
           err.classList.remove("hidden");
           return;
         }
-        state.servicesData.acoesComunitarias.unshift({
-          id: `acao-${Date.now()}`,
-          titulo,
-          data,
-          horario,
-          local,
-          publico: String(fd.get("publico") || "").trim(),
-          levar: String(fd.get("levar") || "").trim(),
-          validoAte: data,
-          atualizadoEm: new Date().toISOString()
+        err.classList.add("hidden");
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.acoesComunitarias.unshift({
+            id: `acao-${Date.now()}`,
+            titulo,
+            data,
+            horario,
+            local,
+            publico: String(fd.get("publico") || "").trim(),
+            levar: String(fd.get("levar") || "").trim(),
+            validoAte: data,
+            atualizadoEm: new Date().toISOString()
+          });
         });
-        save();
+        if (!tx.ok) return;
         showToast("Ação comunitária publicada.", "success");
         renderApp();
       });
@@ -1974,8 +2064,11 @@
 
     document.querySelectorAll(".btn-del-acao").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.servicesData.acoesComunitarias = state.servicesData.acoesComunitarias.filter(function (a) { return a.id !== btn.dataset.id; });
-        save();
+        const id = btn.dataset.id;
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.acoesComunitarias = draft.servicesData.acoesComunitarias.filter(function (a) { return a.id !== id; });
+        });
+        if (!tx.ok) return;
         showToast("Ação removida.", "info");
         renderApp();
       });
@@ -1996,18 +2089,21 @@
           err.classList.remove("hidden");
           return;
         }
-        state.servicesData.eventosPrefeitura.unshift({
-          id: `evt-${Date.now()}`,
-          categoria: String(fd.get("categoria") || "Evento"),
-          titulo,
-          data,
-          horario,
-          local,
-          descricao: String(fd.get("descricao") || "").trim(),
-          validoAte: data,
-          atualizadoEm: new Date().toISOString()
+        err.classList.add("hidden");
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.eventosPrefeitura.unshift({
+            id: `evt-${Date.now()}`,
+            categoria: String(fd.get("categoria") || "Evento"),
+            titulo,
+            data,
+            horario,
+            local,
+            descricao: String(fd.get("descricao") || "").trim(),
+            validoAte: data,
+            atualizadoEm: new Date().toISOString()
+          });
         });
-        save();
+        if (!tx.ok) return;
         showToast("Evento publicado.", "success");
         renderApp();
       });
@@ -2015,8 +2111,11 @@
 
     document.querySelectorAll(".btn-del-evt").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.servicesData.eventosPrefeitura = state.servicesData.eventosPrefeitura.filter(function (e) { return e.id !== btn.dataset.id; });
-        save();
+        const id = btn.dataset.id;
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.eventosPrefeitura = draft.servicesData.eventosPrefeitura.filter(function (ev) { return ev.id !== id; });
+        });
+        if (!tx.ok) return;
         showToast("Evento removido.", "info");
         renderApp();
       });
@@ -2033,8 +2132,10 @@
           showToast("Informe o setor e os dias/horários da coleta.", "warn");
           return;
         }
-        state.servicesData.coletaLixo.push({ id: `col-${Date.now()}`, setor, diasHorario });
-        save();
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.coletaLixo.push({ id: `col-${Date.now()}`, setor, diasHorario });
+        });
+        if (!tx.ok) return;
         showToast("Rota de coleta adicionada.", "success");
         renderApp();
       });
@@ -2042,8 +2143,11 @@
 
     document.querySelectorAll(".btn-del-coleta").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.servicesData.coletaLixo = state.servicesData.coletaLixo.filter(function (c) { return c.id !== btn.dataset.id; });
-        save();
+        const id = btn.dataset.id;
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.coletaLixo = draft.servicesData.coletaLixo.filter(function (c) { return c.id !== id; });
+        });
+        if (!tx.ok) return;
         showToast("Rota removida.", "info");
         renderApp();
       });
@@ -2065,13 +2169,15 @@
           return;
         }
         if (err) err.classList.add("hidden");
-        state.servicesData.atendimentos.push({
-          id: `atd-${Date.now()}`,
-          orgao,
-          horario,
-          observacao: String(fd.get("observacao") || "").trim()
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.atendimentos.push({
+            id: `atd-${Date.now()}`,
+            orgao,
+            horario,
+            observacao: String(fd.get("observacao") || "").trim()
+          });
         });
-        save();
+        if (!tx.ok) return;
         showToast("Atendimento presencial adicionado.", "success");
         renderApp();
       });
@@ -2079,8 +2185,11 @@
 
     document.querySelectorAll(".btn-del-atendimento").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.servicesData.atendimentos = state.servicesData.atendimentos.filter(function (a) { return a.id !== btn.dataset.id; });
-        save();
+        const id = btn.dataset.id;
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.atendimentos = draft.servicesData.atendimentos.filter(function (a) { return a.id !== id; });
+        });
+        if (!tx.ok) return;
         showToast("Atendimento removido.", "info");
         renderApp();
       });
@@ -2110,14 +2219,16 @@
           return;
         }
         if (err) err.classList.add("hidden");
-        state.servicesData.contatos.push({
-          id: `cnt-${Date.now()}`,
-          nome,
-          telefone,
-          observacao: String(fd.get("observacao") || "").trim(),
-          oficial
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.contatos.push({
+            id: `cnt-${Date.now()}`,
+            nome,
+            telefone,
+            observacao: String(fd.get("observacao") || "").trim(),
+            oficial
+          });
         });
-        save();
+        if (!tx.ok) return;
         showToast("Contato adicionado.", "success");
         renderApp();
       });
@@ -2125,8 +2236,11 @@
 
     document.querySelectorAll(".btn-del-contato").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        state.servicesData.contatos = state.servicesData.contatos.filter(function (c) { return c.id !== btn.dataset.id; });
-        save();
+        const id = btn.dataset.id;
+        const tx = commitStateMutation(function (draft) {
+          draft.servicesData.contatos = draft.servicesData.contatos.filter(function (c) { return c.id !== id; });
+        });
+        if (!tx.ok) return;
         showToast("Contato removido.", "info");
         renderApp();
       });
@@ -2151,18 +2265,21 @@
           err.classList.remove("hidden");
           return;
         }
-        const now = new Date().toISOString();
-        state.announcements.unshift({
-          id: `ann-${Date.now()}`,
-          tipo: String(fd.get("tipo")),
-          titulo,
-          descricao,
-          urgente: Boolean(fd.get("urgente")),
-          validoAte,
-          criadoEm: now,
-          atualizadoEm: now
+        err.classList.add("hidden");
+        const tx = commitStateMutation(function (draft) {
+          const now = new Date().toISOString();
+          draft.announcements.unshift({
+            id: `ann-${Date.now()}`,
+            tipo: String(fd.get("tipo")),
+            titulo,
+            descricao,
+            urgente: Boolean(fd.get("urgente")),
+            validoAte,
+            criadoEm: now,
+            atualizadoEm: now
+          });
         });
-        save();
+        if (!tx.ok) return;
         showToast("Anúncio publicado.", "success");
         renderApp();
       });
@@ -2171,8 +2288,10 @@
     document.querySelectorAll(".del-announcement").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const id = btn.dataset.annId;
-        state.announcements = state.announcements.filter(function (a) { return a.id !== id; });
-        save();
+        const tx = commitStateMutation(function (draft) {
+          draft.announcements = draft.announcements.filter(function (a) { return a.id !== id; });
+        });
+        if (!tx.ok) return;
         showToast("Anúncio removido.", "info");
         renderApp();
       });
@@ -2182,98 +2301,118 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         const id = form.dataset.ticketId;
-        const t = state.tickets.find(function (item) { return item.id === id; });
-        if (!t) return;
+        const existing = state.tickets.find(function (item) { return item.id === id; });
+        if (!existing) return;
         const fd = new FormData(form);
         const rawStatus = String(fd.get("status") || "aberto");
         const newStatus = Object.prototype.hasOwnProperty.call(TICKET_STATUS_META, rawStatus) ? rawStatus : "aberto";
         const note = String(fd.get("respostaEquipe") || "").trim();
-        const now = new Date().toISOString();
-        t.status = newStatus;
-        t.respostaEquipe = note;
-        t.atualizadoEm = now;
-        if (!Array.isArray(t.historico)) t.historico = [];
-        t.historico.push({
-          status: newStatus,
-          em: now,
-          nota: note || `Status alterado para ${TICKET_STATUS_META[newStatus].label}.`
+        const tx = commitStateMutation(function (draft) {
+          const t = draft.tickets.find(function (item) { return item.id === id; });
+          if (!t) return;
+          const now = new Date().toISOString();
+          t.status = newStatus;
+          t.respostaEquipe = note;
+          t.atualizadoEm = now;
+          if (!Array.isArray(t.historico)) t.historico = [];
+          t.historico.push({
+            status: newStatus,
+            em: now,
+            nota: note || `Status alterado para ${TICKET_STATUS_META[newStatus].label}.`
+          });
         });
-        save();
-        showToast(`${t.id} atualizado com sucesso.`, "success");
+        if (!tx.ok) return;
+        showToast(`${existing.id} atualizado com sucesso.`, "success");
         renderApp();
       });
     });
 
-    const chkAddon = document.getElementById("chk-addon-services");
-    if (chkAddon) {
-      chkAddon.addEventListener("change", function (e) {
-        const addon = getServicesAddon();
-        if (!addon) return;
-        addon.enabled = e.target.checked;
-        if (!addon.enabled && state.activeRoute === "addon:informacoes-servicos") {
-          state.activeRoute = "home";
+    document.querySelectorAll("[data-addon-toggle]").forEach(function (chk) {
+      chk.addEventListener("change", function (e) {
+        const addonId = chk.dataset.addonToggle;
+        const nextChecked = Boolean(e.target.checked);
+        const tx = commitStateMutation(function (draft) {
+          const addon = (draft.addons || []).find(function (a) { return a.id === addonId; });
+          if (!addon) return;
+          addon.enabled = nextChecked;
+          if (!addon.enabled && draft.activeRoute === `addon:${addonId}`) {
+            draft.activeRoute = "home";
+          }
+        });
+        if (!tx.ok) {
+          e.target.checked = !nextChecked;
+          return;
         }
-        save();
-        showToast(addon.enabled ? "Módulo ativado na barra lateral." : "Módulo desativado e ocultado da tela Início.", "info");
+        showToast(nextChecked ? "Módulo ativado na barra lateral." : "Módulo desativado da barra lateral.", "info");
         renderApp();
       });
-    }
+    });
 
-    const delAddonBtn = document.getElementById("btn-delete-services-addon");
-    if (delAddonBtn) {
-      delAddonBtn.addEventListener("click", function () {
+    document.querySelectorAll("[data-addon-remove]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const addonId = btn.dataset.addonRemove;
+        const addonObj = getAddonById(addonId);
+        const addonTitle = addonObj ? addonObj.name : addonId;
         openConfirm(
-          "Remover módulo Informações e Serviços",
+          `Remover módulo ${addonTitle}`,
           "O módulo sairá da barra lateral e dos destaques da tela Início. Os registros só serão apagados se você zerar os dados.",
           "Remover módulo",
           function () {
-            const addon = getServicesAddon();
-            if (addon) {
-              addon.installed = false;
-              addon.enabled = false;
-            }
-            if (state.activeRoute === "addon:informacoes-servicos") {
-              state.activeRoute = "home";
-            }
-            state.adminTab = "addons";
-            save();
+            const tx = commitStateMutation(function (draft) {
+              const addon = (draft.addons || []).find(function (a) { return a.id === addonId; });
+              if (addon) {
+                addon.installed = false;
+                addon.enabled = false;
+              }
+              if (draft.activeRoute === `addon:${addonId}`) {
+                draft.activeRoute = "home";
+              }
+              draft.adminTab = "addons";
+            });
+            if (!tx.ok) return;
             showToast("Módulo removido da navegação.", "info");
             renderApp();
           },
-          delAddonBtn
+          btn
         );
       });
-    }
+    });
 
-    const reinstallBtn = document.getElementById("btn-reinstall-services-addon");
-    if (reinstallBtn) {
-      reinstallBtn.addEventListener("click", function () {
-        const addon = getServicesAddon();
-        if (addon) {
-          addon.installed = true;
-          addon.enabled = true;
-        }
-        save();
-        showToast("Módulo Informações e Serviços reativado.", "success");
+    document.querySelectorAll("[data-addon-reinstall]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const addonId = btn.dataset.addonReinstall;
+        const addonObj = getAddonById(addonId);
+        const addonTitle = addonObj ? addonObj.name : addonId;
+        const tx = commitStateMutation(function (draft) {
+          const addon = (draft.addons || []).find(function (a) { return a.id === addonId; });
+          if (addon) {
+            addon.installed = true;
+            addon.enabled = true;
+          }
+        });
+        if (!tx.ok) return;
+        showToast(`Módulo ${addonTitle} reativado.`, "success");
         renderApp();
       });
-    }
+    });
 
     const tideForm = document.getElementById("form-tide-update");
     if (tideForm) {
       tideForm.addEventListener("submit", function (e) {
         e.preventDefault();
         const fd = new FormData(e.target);
-        state.tide = {
-          lowHeight: String(fd.get("lowHeight") || "—").trim(),
-          lowTime: String(fd.get("lowTime") || "—").trim(),
-          highHeight: String(fd.get("highHeight") || "—").trim(),
-          highTime: String(fd.get("highTime") || "—").trim(),
-          stage: String(fd.get("stage") || "calma"),
-          fonte: String(fd.get("fonte") || "").trim(),
-          atualizadoEm: new Date().toISOString()
-        };
-        save();
+        const tx = commitStateMutation(function (draft) {
+          draft.tide = {
+            lowHeight: String(fd.get("lowHeight") || "—").trim(),
+            lowTime: String(fd.get("lowTime") || "—").trim(),
+            highHeight: String(fd.get("highHeight") || "—").trim(),
+            highTime: String(fd.get("highTime") || "—").trim(),
+            stage: String(fd.get("stage") || "calma"),
+            fonte: String(fd.get("fonte") || "").trim(),
+            atualizadoEm: new Date().toISOString()
+          };
+        });
+        if (!tx.ok) return;
         showToast("Leitura da maré atualizada.", "success");
         renderApp();
       });
@@ -2313,6 +2452,9 @@
               return;
             }
             state = result.state;
+            if (loadedManifestInfo && typeof ds.syncAddonsWithManifest === "function") {
+              state.addons = ds.syncAddonsWithManifest(state.addons, loadedManifestInfo);
+            }
             state.isAdminLoggedIn = true;
             state.adminTab = "dados";
             const restoredSort = ds.safeGetItem(TICKET_SORT_KEY);
@@ -2331,10 +2473,18 @@
     if (loadDemoBtn) {
       loadDemoBtn.addEventListener("click", function () {
         openConfirm("Recarregar dados demo", "Isso substituirá os dados locais atuais pelos exemplos de demonstração.", "Recarregar demo", function () {
-          state = ds.resetState(true);
+          const resetRes = ds.tryResetState(true);
+          if (!resetRes.ok) {
+            showToast(resetRes.message, "error");
+            return;
+          }
+          state = resetRes.state;
+          if (loadedManifestInfo && typeof ds.syncAddonsWithManifest === "function") {
+            state.addons = ds.syncAddonsWithManifest(state.addons, loadedManifestInfo);
+          }
           state.isAdminLoggedIn = true;
           state.adminTab = "dados";
-          save();
+          save({ silent: true });
           showToast("Dados de demonstração recarregados.", "success");
           renderApp();
         }, loadDemoBtn);
@@ -2345,10 +2495,18 @@
     if (clearAllBtn) {
       clearAllBtn.addEventListener("click", function () {
         openConfirm("Zerar todos os dados", "Remove todos os chamados, anúncios e registros locais, iniciando em modo limpo de produção.", "Zerar tudo", function () {
-          state = ds.resetState(false);
+          const resetRes = ds.tryResetState(false);
+          if (!resetRes.ok) {
+            showToast(resetRes.message, "error");
+            return;
+          }
+          state = resetRes.state;
+          if (loadedManifestInfo && typeof ds.syncAddonsWithManifest === "function") {
+            state.addons = ds.syncAddonsWithManifest(state.addons, loadedManifestInfo);
+          }
           state.isAdminLoggedIn = true;
           state.adminTab = "dados";
-          save();
+          save({ silent: true });
           showToast("Base local limpa.", "info");
           renderApp();
         }, clearAllBtn);
@@ -2457,7 +2615,12 @@
       });
       document.getElementById("btn-clear-stale-demo").addEventListener("click", function (e) {
         openConfirm("Limpar dados locais antigos", "Isso apagará os dados locais deste navegador e iniciará uma base limpa com telefones nacionais de emergência. Exporte uma cópia antes se precisar preservá-los.", "Limpar dados", function () {
-          state = ds.resetState(false);
+          const resetRes = ds.tryResetState(false);
+          if (!resetRes.ok) {
+            showToast(resetRes.message, "error");
+            return;
+          }
+          state = resetRes.state;
           allowStaleDemoDataForSession = false;
           showToast("Dados locais removidos. O BPM iniciou em modo limpo.", "success");
           renderApp();
@@ -2470,9 +2633,49 @@
       return;
     }
 
-    container.style.animation = "none";
-    void container.offsetWidth;
-    container.style.animation = "pageEnter 0.22s ease-out";
+    const shouldAnimateRoute = pendingRouteTransition && state.prefs.smoothScroll !== false;
+    const shouldAnimateTab = pendingTabTransition && state.prefs.smoothScroll !== false;
+    pendingRouteTransition = false;
+    pendingTabTransition = false;
+
+    container.classList.remove("is-entering");
+    if (shouldAnimateRoute) {
+      void container.offsetWidth;
+      container.classList.add("is-entering");
+    }
+
+    function updateTideStageInPlace(nextStage) {
+      const stageObj = TIDE_STAGES[nextStage] || TIDE_STAGES.calma;
+      const tideCard = document.querySelector(".tide-feature");
+      const tideLayer = document.querySelector(".tide-bg-layer");
+      const badge = document.querySelector(".tide-level-badge");
+      const stageKeys = Object.keys(TIDE_STAGES);
+
+      if (tideCard) {
+        stageKeys.forEach(function (k) { tideCard.classList.remove(`stage-${k}`); });
+        tideCard.classList.add(`stage-${stageObj.id}`);
+      }
+      if (tideLayer) {
+        stageKeys.forEach(function (k) { tideLayer.classList.remove(`stage-${k}`); });
+        tideLayer.classList.add(`stage-${stageObj.id}`);
+      }
+      if (badge) {
+        stageKeys.forEach(function (k) { badge.classList.remove(k); });
+        badge.classList.add(stageObj.id);
+        const hasReading = Boolean(state.tide && state.tide.atualizadoEm);
+        badge.textContent = hasReading ? `Informado: ${stageObj.label}` : "Sem leitura cadastrada";
+      }
+      document.querySelectorAll("[data-tide-stage]").forEach(function (btn) {
+        const isCurrent = btn.dataset.tideStage === stageObj.id;
+        btn.classList.toggle("active", isCurrent);
+        btn.setAttribute("aria-pressed", String(isCurrent));
+      });
+      if (state.prefs.tideAnimation !== false && typeof tideCtrl.refreshStage === "function") {
+        tideCtrl.refreshStage();
+      } else if (typeof tideCtrl.renderStatic === "function") {
+        tideCtrl.renderStatic(document.getElementById("tide-canvas"), getTideStage);
+      }
+    }
 
     if (state.activeRoute === "home") {
       titleEl.textContent = "Início";
@@ -2482,9 +2685,11 @@
       document.querySelectorAll("[data-tide-stage]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const nextStage = btn.dataset.tideStage;
-          state.tide.stage = nextStage;
-          save();
-          renderApp();
+          const tx = commitStateMutation(function (draft) {
+            draft.tide.stage = nextStage;
+          });
+          if (!tx.ok) return;
+          updateTideStageInPlace(nextStage);
           const refreshed = document.querySelector(`[data-tide-stage="${nextStage}"]`);
           if (refreshed) refreshed.focus();
         });
@@ -2542,7 +2747,7 @@
     } else if (state.activeRoute === "addon:informacoes-servicos") {
       if (!isServicesAddonActive()) {
         state.activeRoute = "home";
-        save();
+        save({ silent: true });
         renderApp();
         return;
       }
@@ -2554,7 +2759,8 @@
       document.querySelectorAll("[data-srv-tab]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           state.servicesTab = btn.dataset.srvTab;
-          save();
+          pendingTabTransition = true;
+          save({ silent: true });
           renderApp();
         });
       });
@@ -2565,6 +2771,27 @@
           renderApp();
         });
       });
+    } else if (state.activeRoute && state.activeRoute.startsWith("addon:")) {
+      const addonId = state.activeRoute.slice(6);
+      const customAddon = getAddonById(addonId);
+      if (!customAddon || !customAddon.installed || !customAddon.enabled) {
+        state.activeRoute = "home";
+        save({ silent: true });
+        renderApp();
+        return;
+      }
+      titleEl.textContent = customAddon.name;
+      subEl.textContent = customAddon.description || "Módulo registrado no manifesto do portal";
+      container.innerHTML = `
+        <section class="panel-surface">
+          <div class="doc-kicker">Módulo · v${escapeHtml(customAddon.version || "1.0.0")}</div>
+          <h2 class="doc-heading">${escapeHtml(customAddon.name)}</h2>
+          <p class="service-detail">${escapeHtml(customAddon.description || "Módulo registrado dinamicamente via manifesto.")}</p>
+          ${Array.isArray(customAddon.tabs) && customAddon.tabs.length
+            ? `<div class="filter-row" style="margin-top:14px;">${customAddon.tabs.map(function (t) { return `<span class="pill pill-info">${escapeHtml(t)}</span>`; }).join("")}</div>`
+            : ""}
+        </section>
+      `;
     } else if (state.activeRoute === "chamados") {
       titleEl.textContent = "Chamados";
       subEl.textContent = "Acompanhamento de ocorrências e histórico";
@@ -2587,8 +2814,16 @@
       const sortEl = document.getElementById("bpm-chamados-sort");
       if (sortEl) {
         sortEl.addEventListener("change", function () {
-          ticketSort = sortEl.value === "popularity" ? "popularity" : "recent";
-          ds.safeSetItem(TICKET_SORT_KEY, ticketSort);
+          const prevSort = ticketSort;
+          const nextSort = sortEl.value === "popularity" ? "popularity" : "recent";
+          const sortRes = ds.safeSetItem(TICKET_SORT_KEY, nextSort);
+          if (sortRes && sortRes.ok === false) {
+            ticketSort = prevSort;
+            sortEl.value = prevSort;
+            showToast(sortRes.message || "Não foi possível salvar a preferência de ordenação.", "error");
+            return;
+          }
+          ticketSort = nextSort;
           refreshChamadosList();
         });
       }
@@ -2609,14 +2844,36 @@
       bindAdminEvents();
     } else {
       state.activeRoute = "home";
-      save();
+      save({ silent: true });
       renderApp();
+    }
+
+    if (shouldAnimateTab) {
+      const activePanel = container.querySelector('[role="tabpanel"]');
+      if (activePanel) {
+        activePanel.classList.add("is-tab-entering");
+      }
     }
   }
 
+  const scrollTopBtn = document.getElementById("btn-scroll-top");
+  if (scrollTopBtn) {
+    const syncScrollTopVisibility = function () {
+      const y = typeof window.scrollY === "number" ? window.scrollY : 0;
+      scrollTopBtn.classList.toggle("visible", y > 280);
+    };
+    window.addEventListener("scroll", syncScrollTopVisibility, { passive: true });
+    scrollTopBtn.addEventListener("click", function () {
+      smoothScrollToTop();
+    });
+    syncScrollTopVisibility();
+  }
+
   document.getElementById("btn-collapse").addEventListener("click", function () {
-    state.sidebarCollapsed = !state.sidebarCollapsed;
-    save();
+    const tx = commitStateMutation(function (draft) {
+      draft.sidebarCollapsed = !draft.sidebarCollapsed;
+    });
+    if (!tx.ok) return;
     applySidebarState();
   });
 
@@ -2698,8 +2955,11 @@
 
   document.querySelectorAll("[data-pref-tide-anim]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.prefs.tideAnimation = btn.dataset.prefTideAnim === "true";
-      save();
+      const nextAnim = btn.dataset.prefTideAnim === "true";
+      const tx = commitStateMutation(function (draft) {
+        draft.prefs.tideAnimation = nextAnim;
+      });
+      if (!tx.ok) return;
       applyPreferences();
       if (state.activeRoute === "home") renderApp();
     });
@@ -2707,32 +2967,44 @@
 
   document.querySelectorAll("[data-pref-smooth-scroll]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.prefs.smoothScroll = btn.dataset.prefSmoothScroll === "true";
-      save();
+      const nextSmooth = btn.dataset.prefSmoothScroll === "true";
+      const tx = commitStateMutation(function (draft) {
+        draft.prefs.smoothScroll = nextSmooth;
+      });
+      if (!tx.ok) return;
       applyPreferences();
     });
   });
 
   document.querySelectorAll("[data-pref-theme]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.prefs.theme = btn.dataset.prefTheme;
-      save();
+      const nextTheme = btn.dataset.prefTheme;
+      const tx = commitStateMutation(function (draft) {
+        draft.prefs.theme = nextTheme;
+      });
+      if (!tx.ok) return;
       applyPreferences();
     });
   });
 
   document.querySelectorAll("[data-pref-bg]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.prefs.bg = btn.dataset.prefBg;
-      save();
+      const nextBg = btn.dataset.prefBg;
+      const tx = commitStateMutation(function (draft) {
+        draft.prefs.bg = nextBg;
+      });
+      if (!tx.ok) return;
       applyPreferences();
     });
   });
 
   document.querySelectorAll("[data-pref-accent]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.prefs.accent = btn.dataset.prefAccent;
-      save();
+      const nextAccent = btn.dataset.prefAccent;
+      const tx = commitStateMutation(function (draft) {
+        draft.prefs.accent = nextAccent;
+      });
+      if (!tx.ok) return;
       applyPreferences();
     });
   });
@@ -2742,15 +3014,19 @@
   if (colorPicker && colorHexLabel) {
     colorPicker.addEventListener("input", function () {
       colorHexLabel.textContent = colorPicker.value;
+      colorHexLabel.style.borderColor = colorPicker.value;
     });
   }
 
   const btnUseCustomColor = document.getElementById("btn-use-custom-color");
   if (btnUseCustomColor && colorPicker) {
     btnUseCustomColor.addEventListener("click", function () {
-      state.prefs.customAccent = colorPicker.value;
-      state.prefs.accent = "custom";
-      save();
+      const nextColor = colorPicker.value;
+      const tx = commitStateMutation(function (draft) {
+        draft.prefs.customAccent = nextColor;
+        draft.prefs.accent = "custom";
+      });
+      if (!tx.ok) return;
       applyPreferences();
       showToast("Cor personalizada aplicada com contraste automático.", "success");
     });
@@ -2758,15 +3034,20 @@
 
   document.querySelectorAll("[data-pref-contrast]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      state.prefs.contrast = btn.dataset.prefContrast;
-      save();
+      const nextContrast = btn.dataset.prefContrast;
+      const tx = commitStateMutation(function (draft) {
+        draft.prefs.contrast = nextContrast;
+      });
+      if (!tx.ok) return;
       applyPreferences();
     });
   });
 
   document.getElementById("btn-reset-prefs").addEventListener("click", function () {
-    state.prefs = ds.createDefaultPrefs();
-    save();
+    const tx = commitStateMutation(function (draft) {
+      draft.prefs = ds.createDefaultPrefs();
+    });
+    if (!tx.ok) return;
     applyPreferences();
     showToast("Preferências visuais restauradas ao padrão.", "info");
     if (state.activeRoute === "home") renderApp();
@@ -2797,33 +3078,49 @@
     if (!valid) return;
 
     const fd = new FormData(e.target);
-    const seq = ds.computeNextTicketSeq(state.tickets, state.nextTicketSeq);
-    const now = new Date().toISOString();
-    const id = `BPM-${seq}`;
-    state.nextTicketSeq = seq + 1;
-    state.tickets.unshift({
-      id,
-      categoria: String(fd.get("categoria")),
-      local,
-      descricao: desc,
-      status: "aberto",
-      respostaEquipe: "",
-      criadoEm: now,
-      atualizadoEm: now,
-      historico: [{ status: "aberto", em: now, nota: "Chamado registrado pelo cidadão." }]
+    let createdId = "";
+    const tx = commitStateMutation(function (draft) {
+      const seq = ds.computeNextTicketSeq(draft.tickets, draft.nextTicketSeq);
+      const now = new Date().toISOString();
+      createdId = `BPM-${seq}`;
+      draft.nextTicketSeq = seq + 1;
+      draft.tickets.unshift({
+        id: createdId,
+        categoria: String(fd.get("categoria")),
+        local,
+        descricao: desc,
+        status: "aberto",
+        respostaEquipe: "",
+        criadoEm: now,
+        atualizadoEm: now,
+        historico: [{ status: "aberto", em: now, nota: "Chamado registrado pelo cidadão." }]
+      });
     });
-    save();
+    if (!tx.ok) return;
     e.target.reset();
     setFieldError(localInput, "err-chamado-local", "");
     setFieldError(descInput, "err-chamado-descricao", "");
     closeModal("modal-chamado");
-    showToast(`Chamado ${id} registrado com sucesso.`, "success");
+    showToast(`Chamado ${createdId} registrado com sucesso.`, "success");
     if (state.activeRoute === "chamados" || state.activeRoute === "home" || state.activeRoute === "admin") {
       renderApp();
     }
   });
 
   renderApp();
+  if (typeof ds.loadAddonManifest === "function") {
+    ds.loadAddonManifest().then(function (manifestRes) {
+      if (!manifestRes || !manifestRes.ok || !manifestRes.manifest) return;
+      loadedManifestInfo = manifestRes.manifest;
+      const before = JSON.stringify(state.addons);
+      const nextAddons = ds.syncAddonsWithManifest(state.addons, manifestRes.manifest);
+      if (JSON.stringify(nextAddons) !== before) {
+        state.addons = nextAddons;
+        save({ silent: true });
+        renderApp();
+      }
+    });
+  }
   if (initialLoad.migratedFrom) {
     showToast(`Dados migrados automaticamente de ${initialLoad.migratedFrom} para v${ds.SCHEMA_VERSION}.`, "info");
   }
