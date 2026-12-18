@@ -293,17 +293,20 @@ test("13. Integridade do HTML, ordem dos scripts, cache-busting v12 e IDs único
   }
 
   const order = [
-    'href="assets/css/styles.css?v=12"',
-    'src="data/seed-demo.js?v=12"',
-    'src="assets/js/data-service.js?v=12"',
-    'src="assets/js/tide-canvas.js?v=12"',
-    'src="assets/js/app.js?v=12"'
+    'href="../src/assets/css/styles.css?v=12"',
+    'src="../src/data/seed-demo.js?v=12"',
+    'src="../src/assets/js/data-service.js?v=12"',
+    'src="../src/assets/js/tide-canvas.js?v=12"',
+    'src="../src/assets/js/app.js?v=12"'
   ];
   let prevIdx = -1;
   for (const token of order) {
     const idx = html.indexOf(token);
     assert.ok(idx > prevIdx, `Ordem ou cache-busting inválido para: ${token}`);
     prevIdx = idx;
+    const relPath = token.match(/"([^"?]+)/)[1];
+    const resolved = path.resolve(ROOT, "public", relPath);
+    assert.ok(fs.existsSync(resolved), `Arquivo referenciado não encontrado em disco: ${relPath}`);
   }
 });
 

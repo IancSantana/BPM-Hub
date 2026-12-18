@@ -10,6 +10,7 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(path.join(__dirname, 'src')));
+app.use('/src', express.static(path.join(__dirname, 'src')));
 app.use('/config', express.static(path.join(__dirname, 'config')));
 
 app.get('/data/addons-manifest.json', (_req, res) => {

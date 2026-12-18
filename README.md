@@ -93,12 +93,16 @@ Controlado por `config/addons-manifest.json` e `src/addons/informacoes-servicos/
 
 ## Como executar e validar
 
-### Executar o servidor local
+### Opção 1 — Executar com servidor Node/Express (recomendado)
 ```bash
 npm install
 npm run dev
 ```
 Acesse `http://localhost:3000`.
+
+### Opção 2 — Abrir no VS Code (arquivo local ou Live Server)
+- **Live Server:** abra a pasta raiz do repositório no VS Code e inicie o Live Server em `public/index.html`.
+- **Arquivo local (`file://`):** também é possível abrir `public/index.html` diretamente no navegador (os caminhos relativos `../src/...` funcionam em ambos os modos).
 
 ### Verificação de sintaxe e testes de regressão
 ```bash
