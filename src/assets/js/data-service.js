@@ -76,8 +76,8 @@
     return {
       theme: "claro",
       bg: "costeiro",
-      accent: "floresta",
-      customAccent: "#146c35",
+      accent: "oceano",
+      customAccent: "#16838a",
       contrast: "forte",
       tideAnimation: true,
       smoothScroll: !prefersReducedMotion()

@@ -1007,8 +1007,10 @@ test("14. Integridade do redesign Atlas Cívico Costeiro (CSS tokens, contraste 
 });
 
 test("15. Paletas adaptam barra lateral e banner (--nav-bg / --nav-bg-alt) e HTML alinha animação de maré", () => {
+  assert.ok(INDEX_HTML.includes('data-accent="oceano"'), "Body deve iniciar com paleta institucional oceano");
   assert.ok(INDEX_HTML.includes('data-tide-anim="true"'), "Body deve iniciar com data-tide-anim=\"true\"");
-  assert.ok(INDEX_HTML.includes('value="#146c35"'), "Picker livre deve iniciar alinhado com #146c35");
+  assert.ok(INDEX_HTML.includes('value="#16838a"'), "Picker livre deve iniciar alinhado com #16838a");
+  assert.ok(/class="brand-badge"[^>]*>[\s\S]*?<svg\b/.test(INDEX_HTML), "Marca .brand-badge deve conter símbolo SVG costeiro");
 
   const suaveIdx = STYLES_CSS.indexOf('body[data-theme][data-contrast="suave"]');
   for (const accent of ["floresta", "oceano", "ambar", "coral", "indigo"]) {
@@ -1433,5 +1435,44 @@ test("22. Navegação suave real, transição in-place da maré, skip-link e vol
   document.querySelector('[data-pref-tide-anim="false"]').click();
   assert.equal(document.body.dataset.tideAnim, "false");
   assert.ok(document.getElementById("tide-canvas"), "Canvas estático deve continuar visível quando animação estiver desativada");
+});
+
+test("23. Identidade Oceano, ícones lineares, tooltips recolhidos, grid editorial 12 colunas e maré compacta", () => {
+  const { document, ds } = loadFullApp({ withSeed: true });
+
+  // 1) Paleta institucional padrão Oceano + marca visível mesmo recolhida
+  assert.equal(ds.createDefaultPrefs().accent, "oceano");
+  assert.equal(ds.createDefaultPrefs().customAccent, "#16838a");
+  assert.equal(document.body.dataset.accent, "oceano");
+  assert.ok(document.querySelector(".brand-badge svg"), "Logo costeira em SVG deve existir na sidebar");
+
+  document.getElementById("btn-collapse").click();
+  assert.ok(document.getElementById("app-shell").classList.contains("sidebar-collapsed"));
+  assert.equal(/\.app-shell\.sidebar-collapsed\s+\.sidebar-top\s+\.brand\s*\{[^}]*display:\s*none/.test(STYLES_CSS), false, "Marca não deve sumir ao recolher a barra lateral");
+
+  // 2) Sidebar com ícones SVG e tooltips + barra móvel com ícones e separação Admin
+  const sidebarNavItems = document.querySelectorAll(".sidebar-nav .nav-item");
+  assert.ok(sidebarNavItems.length >= 4);
+  for (const item of sidebarNavItems) {
+    assert.ok(item.querySelector("svg"), "Item da sidebar deve renderizar ícone SVG");
+    assert.ok(item.getAttribute("data-tooltip"), "Item da sidebar deve possuir atributo data-tooltip");
+  }
+
+  const mobileBtns = document.querySelectorAll(".mobile-bottom-nav .mobile-bottom-btn");
+  assert.ok(mobileBtns.length >= 3);
+  for (const btn of mobileBtns) {
+    assert.ok(btn.querySelector("svg"), "Botão da barra móvel deve renderizar ícone SVG");
+  }
+  const adminMobileBtn = document.querySelector(".mobile-bottom-btn.is-admin");
+  assert.ok(adminMobileBtn, "Aba Admin na barra móvel deve possuir diferenciação visual (.is-admin)");
+
+  // 3) Composição 12 colunas na Home, arte costeira no Hero e maré compacta com detalhes expansíveis
+  assert.ok(document.querySelector(".atlas-hero-art svg"), "Hero deve incluir grafismo costeiro em SVG");
+  assert.ok(document.querySelector(".atlas-demands-col"), "Coluna de demandas em 7 colunas deve estar montada");
+  assert.ok(document.querySelector(".atlas-tide-col"), "Coluna da maré em 5 colunas deve estar montada");
+  assert.ok(document.querySelector(".tide-notes-details"), "Notas metodológicas da maré devem ficar recolhíveis");
+  assert.ok(STYLES_CSS.includes("grid-template-columns: repeat(12, minmax(0, 1fr))"));
+  assert.ok(STYLES_CSS.includes("@media (max-width: 1040px)"));
+  assert.ok(/\.tide-feature\s*\{[^}]*min-height:\s*236px/.test(STYLES_CSS));
 });
 

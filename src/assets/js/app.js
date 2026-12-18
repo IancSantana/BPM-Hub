@@ -6,9 +6,9 @@
     calma: {
       id: "calma",
       label: "Calma",
-      levelRatio: 0.62,
-      amp1: 13,
-      amp2: 8,
+      levelRatio: 0.64,
+      amp1: 10,
+      amp2: 6.5,
       speed1: 0.03,
       rainCount: 0,
       lightning: false,
@@ -25,9 +25,9 @@
     moderada: {
       id: "moderada",
       label: "Moderada",
-      levelRatio: 0.58,
-      amp1: 16.5,
-      amp2: 11,
+      levelRatio: 0.6,
+      amp1: 12.5,
+      amp2: 8,
       speed1: 0.046,
       rainCount: 0,
       lightning: false,
@@ -44,9 +44,9 @@
     chuva: {
       id: "chuva",
       label: "Chuva",
-      levelRatio: 0.54,
-      amp1: 20,
-      amp2: 13.5,
+      levelRatio: 0.55,
+      amp1: 15,
+      amp2: 9.5,
       speed1: 0.064,
       rainCount: 68,
       lightning: false,
@@ -64,8 +64,8 @@
       id: "tempestade",
       label: "Tempestade",
       levelRatio: 0.5,
-      amp1: 24,
-      amp2: 16,
+      amp1: 18,
+      amp2: 11.5,
       speed1: 0.092,
       rainCount: 124,
       lightning: true,
@@ -203,6 +203,19 @@
       .replace(/'/g, "&#39;");
   }
 
+  function renderIcon(name, size) {
+    const px = size || 20;
+    const icons = {
+      home: '<path d="M3 10.5L12 3l9 7.5" /><path d="M5.5 9.5V20h13V9.5" /><path d="M9.5 20v-6h5v6" />',
+      services: '<path d="M4 20h16" /><path d="M6 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14" /><path d="M9.5 9h5" /><path d="M9.5 13h5" /><path d="M12 16v4" />',
+      chamados: '<path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M8 8h8" /><path d="M8 12h5" />',
+      admin: '<circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 0 0 .33 1.8l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.8-.33 1.6 1.6 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.09a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.6 1.6 0 0 0 .33-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.09a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.33-1.8l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.6 1.6 0 0 0 1.8.33H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.09a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.33 1.8V9c0 .66.4 1.26 1 1.5H21a2 2 0 0 1 0 4h-.09a1.6 1.6 0 0 0-1.5 1z" />',
+      addon: '<circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" />'
+    };
+    const body = icons[name] || icons.addon;
+    return `<svg viewBox="0 0 24 24" width="${px}" height="${px}" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  }
+
   function downloadJsonFile(filename, jsonText) {
     const blob = new Blob([jsonText], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -332,7 +345,7 @@
     const p = state.prefs || ds.createDefaultPrefs();
     document.body.dataset.theme = p.theme || "claro";
     document.body.dataset.bg = p.bg || "costeiro";
-    document.body.dataset.accent = p.accent || "floresta";
+    document.body.dataset.accent = p.accent || "oceano";
     document.body.dataset.contrast = p.contrast || "forte";
     const tideOn = p.tideAnimation !== false;
     document.body.dataset.tideAnim = String(tideOn);
@@ -378,7 +391,7 @@
     const picker = document.getElementById("custom-accent-picker");
     const hexLabel = document.getElementById("custom-color-hex");
     if (picker && hexLabel) {
-      const val = p.customAccent || "#146c35";
+      const val = p.customAccent || "#16838a";
       picker.value = val;
       hexLabel.textContent = val;
       hexLabel.style.borderColor = val;
@@ -549,30 +562,31 @@
 
     let html = `
       <div class="nav-section-title">Principal</div>
-      <button type="button" class="nav-item ${state.activeRoute === "home" ? "active" : ""}" data-route="home" ${state.activeRoute === "home" ? 'aria-current="page"' : ""}>
-        <span class="nav-dot" aria-hidden="true"></span>
+      <button type="button" class="nav-item ${state.activeRoute === "home" ? "active" : ""}" data-route="home" data-tooltip="Início" ${state.activeRoute === "home" ? 'aria-current="page"' : ""}>
+        <span class="nav-icon" aria-hidden="true">${renderIcon("home", 20)}</span>
         <span class="nav-label">Início</span>
       </button>
     `;
 
     activeAddons.forEach(function (addon) {
       const routeId = `addon:${addon.id}`;
+      const iconName = addon.id === "informacoes-servicos" ? "services" : "addon";
       html += `
-        <button type="button" class="nav-item ${state.activeRoute === routeId ? "active" : ""}" data-route="${escapeHtml(routeId)}" ${state.activeRoute === routeId ? 'aria-current="page"' : ""}>
-          <span class="nav-dot" aria-hidden="true"></span>
+        <button type="button" class="nav-item ${state.activeRoute === routeId ? "active" : ""}" data-route="${escapeHtml(routeId)}" data-tooltip="${escapeHtml(addon.name)}" ${state.activeRoute === routeId ? 'aria-current="page"' : ""}>
+          <span class="nav-icon" aria-hidden="true">${renderIcon(iconName, 20)}</span>
           <span class="nav-label">${escapeHtml(addon.name)}</span>
         </button>
       `;
     });
 
     html += `
-      <button type="button" class="nav-item ${state.activeRoute === "chamados" ? "active" : ""}" data-route="chamados" ${state.activeRoute === "chamados" ? 'aria-current="page"' : ""}>
-        <span class="nav-dot" aria-hidden="true"></span>
+      <button type="button" class="nav-item ${state.activeRoute === "chamados" ? "active" : ""}" data-route="chamados" data-tooltip="Chamados" ${state.activeRoute === "chamados" ? 'aria-current="page"' : ""}>
+        <span class="nav-icon" aria-hidden="true">${renderIcon("chamados", 20)}</span>
         <span class="nav-label">Chamados</span>
       </button>
       <div class="nav-section-title">Gestão</div>
-      <button type="button" class="nav-item ${state.activeRoute === "admin" ? "active" : ""}" data-route="admin" ${state.activeRoute === "admin" ? 'aria-current="page"' : ""}>
-        <span class="nav-dot" aria-hidden="true"></span>
+      <button type="button" class="nav-item ${state.activeRoute === "admin" ? "active" : ""}" data-route="admin" data-tooltip="Admin" ${state.activeRoute === "admin" ? 'aria-current="page"' : ""}>
+        <span class="nav-icon" aria-hidden="true">${renderIcon("admin", 20)}</span>
         <span class="nav-label">Admin</span>
       </button>
     `;
@@ -617,15 +631,16 @@
     if (!mobileNav) return;
     const servicesOn = isServicesAddonActive();
     const items = [
-      { route: "home", label: "Início" },
-      ...(servicesOn ? [{ route: "addon:informacoes-servicos", label: "Serviços" }] : []),
-      { route: "chamados", label: "Chamados" },
-      { route: "admin", label: "Admin" }
+      { route: "home", label: "Início", icon: "home" },
+      ...(servicesOn ? [{ route: "addon:informacoes-servicos", label: "Serviços", icon: "services" }] : []),
+      { route: "chamados", label: "Chamados", icon: "chamados" },
+      { route: "admin", label: "Admin", icon: "admin", isAdmin: true }
     ];
     mobileNav.innerHTML = items.map(function (item) {
       const active = state.activeRoute === item.route;
       return `
-        <button type="button" class="mobile-bottom-btn ${active ? "active" : ""}" data-mobile-route="${escapeHtml(item.route)}" ${active ? 'aria-current="page"' : ""}>
+        <button type="button" class="mobile-bottom-btn ${item.isAdmin ? "is-admin" : ""} ${active ? "active" : ""}" data-mobile-route="${escapeHtml(item.route)}" ${active ? 'aria-current="page"' : ""}>
+          <span class="mobile-nav-icon" aria-hidden="true">${renderIcon(item.icon, 20)}</span>
           <span>${escapeHtml(item.label)}</span>
         </button>
       `;
@@ -969,7 +984,7 @@
     const resolvedAll = state.tickets
       .filter(function (t) { return t.status === "resolvido"; })
       .sort(function (a, b) { return String(b.atualizadoEm).localeCompare(String(a.atualizadoEm)); });
-    const resolvedRecent = resolvedAll.slice(0, 3);
+    const resolvedRecent = resolvedAll.slice(0, 2);
 
     const resolvedHtml = resolvedRecent.length
       ? resolvedRecent.map(function (t) {
@@ -988,11 +1003,23 @@
       ? "Dados demonstrativos locais (exemplos fictícios)"
       : "Modo local sem servidor";
 
+    const tideSummaryLabel = tideHasReading
+      ? `Leitura manual · ${state.tide.fonte || "Registro local"}`
+      : "Sem leitura cadastrada";
+
     return `
       <div class="atlas-home">
         <section class="atlas-hero-band" aria-label="Apresentação do portal">
+          <div class="atlas-hero-art" aria-hidden="true">
+            <svg viewBox="0 0 420 180" preserveAspectRatio="none" fill="none">
+              <path d="M40 160c68-54 134-80 218-62 56 12 108 6 162-24" stroke="currentColor" stroke-width="1.6" />
+              <path d="M90 175c74-48 148-68 228-46 38 10 72 4 102-14" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+              <path d="M165 180c56-34 126-44 195-24 24 7 44 4 60-6" stroke="currentColor" stroke-width="1" opacity="0.5" />
+              <circle cx="332" cy="48" r="22" stroke="currentColor" stroke-width="1.2" opacity="0.4" />
+            </svg>
+          </div>
           <div class="atlas-hero-main">
-            <div class="atlas-hero-eyebrow">Baía da Traição · Paraíba · Portal Cívico Local</div>
+            <div class="atlas-hero-eyebrow">Baía da Traição · Paraíba</div>
             <h2 class="atlas-hero-title">Baía na Palma da Mão</h2>
             <p class="atlas-hero-desc">Boletim comunitário com acesso rápido a unidades de saúde, avisos de água e energia, serviços locais e registro de chamados.</p>
           </div>
@@ -1007,61 +1034,68 @@
 
         ${highlightsAndBulletins}
 
-        <section>
-          <div class="doc-kicker">Condição costeira (ilustrativa)</div>
-          <h2 class="doc-heading">Maré do dia</h2>
-          <div class="tide-feature stage-${st.id}">
-            <div class="tide-bg-layer stage-${st.id}${animEnabled ? "" : " is-static"}">
-              <canvas id="tide-canvas" class="tide-canvas"></canvas>
-              <div id="tide-lightning" class="tide-lightning"></div>
-            </div>
-            <div class="tide-feature-content">
-              <div class="tide-status-bar">
-                <div class="tide-badges-wrap">
-                  <span class="tide-level-badge ${st.id}">${tideHasReading ? `Informado: ${escapeHtml(st.label)}` : "Sem leitura cadastrada"}</span>
-                  ${!tideHasReading || tideStale ? `<span class="pill pill-warn">Conferir fonte oficial</span>` : `<span class="pill pill-green">Leitura manual recente</span>`}
-                </div>
-                <div class="tide-stage-controls" role="group" aria-label="Estágio visual da maré">${stageButtons}</div>
-              </div>
-              <div class="tide-readings">
-                <div class="tide-reading">
-                  <strong>${escapeHtml(state.tide.lowHeight)}</strong>
-                  <span>Maré baixa às ${escapeHtml(state.tide.lowTime)}</span>
-                </div>
-                <div class="tide-reading">
-                  <strong>${escapeHtml(state.tide.highHeight)}</strong>
-                  <span>Maré alta às ${escapeHtml(state.tide.highTime)}</span>
-                </div>
-              </div>
-              <div class="tide-wave-horizon" aria-hidden="true"></div>
-              <div class="tide-footer-bar">
-                <div class="tide-notes">
-                  <span>${tideHasReading ? "Estágio informado manualmente no painel Admin." : "Nenhuma leitura de maré cadastrada."}</span>
-                  <span>Sem integração meteorológica; representação apenas ilustrativa.</span>
-                </div>
-                <div class="tide-meta-time">${escapeHtml(tideMetaText)}</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <div class="atlas-demands-grid">
-          <section class="atlas-section-card">
-            <div class="doc-kicker">Participação local</div>
-            <h2 class="doc-heading">Demandas em destaque</h2>
-            <div class="doc-stream">${featuredTicketsHtml}</div>
-          </section>
+          <div class="atlas-demands-col">
+            <section class="atlas-section-card">
+              <div class="doc-kicker">Participação local</div>
+              <h2 class="doc-heading">Demandas em destaque</h2>
+              <div class="doc-stream">${featuredTicketsHtml}</div>
+            </section>
 
-          <section class="atlas-section-card">
-            <div class="doc-kicker">Registro municipal</div>
-            <h2 class="doc-heading">Chamados resolvidos</h2>
-            <div class="resolved-summary">
-              <strong>${resolvedAll.length}</strong>
-              <span>ocorrências concluídas</span>
-            </div>
-            <div class="doc-stream">${resolvedHtml}</div>
-            <div style="margin-top:14px;">
-              <button type="button" class="btn-outline btn-sm btn-full" id="btn-home-open-chamados">Ver todos os chamados</button>
+            <section class="atlas-section-card">
+              <div class="doc-heading-row">
+                <div>
+                  <div class="doc-kicker">Registro municipal</div>
+                  <h2 class="doc-heading">Chamados resolvidos</h2>
+                </div>
+                <button type="button" class="btn-outline btn-sm" id="btn-home-open-chamados">Ver todos</button>
+              </div>
+              <div class="resolved-summary">
+                <strong>${resolvedAll.length}</strong>
+                <span>ocorrências concluídas</span>
+              </div>
+              <div class="doc-stream">${resolvedHtml}</div>
+            </section>
+          </div>
+
+          <section class="atlas-tide-col" aria-label="Condição ilustrativa da maré">
+            <div class="doc-kicker">Condição costeira (ilustrativa)</div>
+            <h2 class="doc-heading">Maré do dia</h2>
+            <div class="tide-feature stage-${st.id}">
+              <div class="tide-bg-layer stage-${st.id}${animEnabled ? "" : " is-static"}">
+                <canvas id="tide-canvas" class="tide-canvas"></canvas>
+                <div id="tide-lightning" class="tide-lightning"></div>
+              </div>
+              <div class="tide-feature-content">
+                <div class="tide-status-bar">
+                  <div class="tide-badges-wrap">
+                    <span class="tide-level-badge ${st.id}">${tideHasReading ? `Informado: ${escapeHtml(st.label)}` : "Sem leitura cadastrada"}</span>
+                    ${!tideHasReading || tideStale ? `<span class="pill pill-warn">Conferir fonte oficial</span>` : `<span class="pill pill-green">Recente</span>`}
+                  </div>
+                  <div class="tide-stage-controls" role="group" aria-label="Estágio visual da maré">${stageButtons}</div>
+                </div>
+                <div class="tide-readings">
+                  <div class="tide-reading">
+                    <strong>${escapeHtml(state.tide.lowHeight)}</strong>
+                    <span>Maré baixa às ${escapeHtml(state.tide.lowTime)}</span>
+                  </div>
+                  <div class="tide-reading">
+                    <strong>${escapeHtml(state.tide.highHeight)}</strong>
+                    <span>Maré alta às ${escapeHtml(state.tide.highTime)}</span>
+                  </div>
+                </div>
+                <div class="tide-wave-horizon" aria-hidden="true"></div>
+                <div class="tide-footer-bar">
+                  <details class="tide-notes-details">
+                    <summary>${escapeHtml(tideSummaryLabel)}</summary>
+                    <div class="tide-notes">
+                      <span>${tideHasReading ? "Estágio informado manualmente no painel Admin." : "Nenhuma leitura de maré cadastrada."}</span>
+                      <span>Sem integração meteorológica; representação apenas ilustrativa.</span>
+                    </div>
+                    <div class="tide-meta-time">${escapeHtml(tideMetaText)}</div>
+                  </details>
+                </div>
+              </div>
             </div>
           </section>
         </div>

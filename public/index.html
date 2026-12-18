@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../src/assets/css/styles.css?v=12" />
 </head>
-<body data-theme="claro" data-accent="floresta" data-bg="costeiro" data-contrast="forte" data-smooth-scroll="true" data-tide-anim="true">
+<body data-theme="claro" data-accent="oceano" data-bg="costeiro" data-contrast="forte" data-smooth-scroll="true" data-tide-anim="true">
   <a href="#view-container" class="skip-link">Pular para o conteúdo</a>
   <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
@@ -18,7 +18,13 @@
     <aside class="sidebar" id="sidebar" aria-label="Navegação lateral">
       <div class="sidebar-top">
         <div class="brand">
-          <div class="brand-badge" aria-hidden="true">BT</div>
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 14c4.5-4.5 9.5-5 15-2.5 3.8 1.8 7.5 1.8 11-.5" />
+              <path d="M5 21.5c4.2-2.8 8.4-2.8 12.6 0 4.2 2.8 8.4 2.8 13.4 0" />
+              <path d="M8 27.5h20" opacity="0.65" />
+            </svg>
+          </div>
           <div class="brand-text">
             <strong>BPM</strong>
             <span>Baía na Palma da Mão</span>
@@ -43,7 +49,7 @@
             <span aria-hidden="true">&#9776;</span>
           </button>
           <div class="topbar-title-group">
-            <div class="topbar-kicker">Baía da Traição · PB</div>
+            <div class="topbar-kicker">Portal Cívico Municipal</div>
             <h1 id="page-title">Início</h1>
             <p class="topbar-sub" id="page-subtitle">Boletim e serviços de Baía da Traição</p>
           </div>
@@ -149,8 +155,8 @@
       <div class="pref-group">
         <span class="pref-label">Paleta / Cor de destaque</span>
         <div class="pref-swatches" id="pref-accent">
-          <button type="button" class="swatch-btn swatch-floresta" data-pref-accent="floresta" aria-pressed="true">Floresta</button>
-          <button type="button" class="swatch-btn swatch-oceano" data-pref-accent="oceano" aria-pressed="false">Oceano</button>
+          <button type="button" class="swatch-btn swatch-oceano" data-pref-accent="oceano" aria-pressed="true">Oceano</button>
+          <button type="button" class="swatch-btn swatch-floresta" data-pref-accent="floresta" aria-pressed="false">Floresta</button>
           <button type="button" class="swatch-btn swatch-ambar" data-pref-accent="ambar" aria-pressed="false">Âmbar</button>
           <button type="button" class="swatch-btn swatch-coral" data-pref-accent="coral" aria-pressed="false">Coral</button>
           <button type="button" class="swatch-btn swatch-indigo" data-pref-accent="indigo" aria-pressed="false">Índigo</button>
@@ -160,8 +166,8 @@
       <div class="pref-group">
         <label class="pref-label" for="custom-accent-picker">Cor personalizada (seletor livre)</label>
         <div class="custom-color-row">
-          <input type="color" id="custom-accent-picker" value="#146c35" />
-          <span id="custom-color-hex" class="custom-color-hex">#146c35</span>
+          <input type="color" id="custom-accent-picker" value="#16838a" />
+          <span id="custom-color-hex" class="custom-color-hex">#16838a</span>
           <button type="button" class="pref-btn" id="btn-use-custom-color">Aplicar cor</button>
         </div>
       </div>
